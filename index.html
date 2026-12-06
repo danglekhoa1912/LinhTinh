@@ -218,7 +218,7 @@ button{font:inherit;color:inherit}
 .polaroid:nth-of-type(even)::before{background:#FF5DA2bb;rotate:5deg}
 .lightbox{position:fixed;inset:0;z-index:100;background:#141414e6;display:grid;place-items:center;padding:24px 16px;cursor:zoom-out}
 .lightbox figure{margin:0;max-width:min(1100px,100%);background:var(--white);border:2px solid var(--ink);padding:12px 12px 0;box-shadow:8px 8px 0 var(--lemon);animation:lbIn .45s cubic-bezier(.34,1.56,.64,1)}
-.lightbox img{display:block;max-width:100%;max-height:calc(100vh - 140px);margin:auto;border:2px solid var(--ink)}
+.lightbox img{display:block;width:min(1076px,calc((100vh - 150px) * var(--ar,1.5)),calc(100vw - 64px));height:auto;aspect-ratio:var(--ar,1.5);object-fit:cover;margin:auto;border:2px solid var(--ink);background:var(--paper)}
 .lightbox figcaption{font-family:var(--display);font-weight:800;font-size:20px;text-align:center;padding:10px 4px 12px}
 .lightbox .nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--lemon);font-size:20px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .lightbox .prev{left:16px}.lightbox .next{right:16px}
@@ -782,15 +782,21 @@ const PROJECTS = [
   const pols = [...document.querySelectorAll('.polaroid')];
   const film = [...document.querySelectorAll('.film-item:not([aria-hidden])')];
   let lb = null, lbIdx = 0, lbList = pols, lbOpener = null;
+  // warm the full-size photo as soon as the viewer hovers or focuses a thumbnail
+  const fullCache = new Set();
+  const prefetch = el => { const f = el.querySelector('img')?.dataset.full; if (!f || fullCache.has(f)) return; const i = new Image(); i.onload = () => fullCache.add(f); i.src = f; };
+  [...pols, ...document.querySelectorAll('.film-item')].forEach(el => { el.addEventListener('pointerenter', () => prefetch(el), { once: true }); el.addEventListener('focus', () => prefetch(el), { once: true }); });
   function lbOpen() { return !!lb; }
   function lbShow(i) {
     lbIdx = (i + lbList.length) % lbList.length;
     const it = lbList[lbIdx], img = it.querySelector('img');
     const cap = (it.querySelector('figcaption') || it.querySelector('span')).textContent;
-    lb.querySelector('figure').outerHTML = `<figure><img src="${img.currentSrc || img.src}" alt="${img.alt}"><figcaption>${cap}</figcaption></figure>`;
+    // lock the display size to the photo's aspect ratio so the thumbnail and the full image render at the same size
+    const ar = (+img.getAttribute('width') / +img.getAttribute('height')) || (img.naturalWidth / img.naturalHeight) || 1.5;
+    lb.querySelector('figure').outerHTML = `<figure><img src="${img.dataset.full && fullCache.has(img.dataset.full) ? img.dataset.full : (img.currentSrc || img.src)}" alt="${img.alt}" style="--ar:${ar.toFixed(4)}"><figcaption>${cap}</figcaption></figure>`;
     // show the thumbnail instantly, swap in the full-size photo once it has loaded
     const full = img.dataset.full;
-    if (full) { const hi = new Image(); hi.onload = () => { const shown = lb?.querySelector('figure img'); if (shown && lbList[lbIdx] === it) shown.src = full; }; hi.src = full; }
+    if (full && !fullCache.has(full)) { const hi = new Image(); hi.onload = () => { fullCache.add(full); const shown = lb?.querySelector('figure img'); if (shown && lbList[lbIdx] === it) shown.src = full; }; hi.src = full; }
   }
   function closeLb() { lb?.remove(); lb = null; lbOpener?.focus(); }
   function openLb(el, list = pols, idx = list.indexOf(el)) {
