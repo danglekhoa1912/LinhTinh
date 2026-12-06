@@ -7,7 +7,7 @@ Web một trang để trình bày hành trình thử việc với Ban lãnh đ�
 
 ## Mở xem
 
-Mở `index.html` bằng trình duyệt. Ảnh dùng đường dẫn tương đối nên phải giữ nguyên cấu trúc thư mục.
+Mở `index.html` bằng trình duyệt, hoặc deploy cả thư mục gốc repo lên hosting tĩnh (Vercel, Netlify, GitHub Pages). Ảnh dùng đường dẫn tương đối nên phải giữ nguyên cấu trúc thư mục.
 
 **Trình chiếu:** `←` `→` (hoặc Space / PageUp / PageDown) chuyển phần, `F` toàn màn hình. Mở trang trước vài phút và cuộn qua một lượt để ảnh tải sẵn.
 
