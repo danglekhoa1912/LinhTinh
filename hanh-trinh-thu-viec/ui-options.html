@@ -1,0 +1,925 @@
+<title>Hành Trình Thử Việc · 4 hướng UI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Lexend:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Dancing+Script:wght@700&display=swap">
+<style>
+/* Layout: brainstorm header → narrative flow strip → 4 option cards (live preview left, spec right) → next steps */
+:root{
+  --bg:#F5F7F4; --surface:#FFFFFF; --fg:#16201B; --muted:#5B6A62; --line:#DDE4DF; --accent:#0E8F5B; --chip:#E7F3EC;
+  --display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0F1512;--surface:#18201C;--fg:#E8EFEA;--muted:#9AABA1;--line:#2A3530;--accent:#4BD99A;--chip:#1F2C26;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1512;--surface:#18201C;--fg:#E8EFEA;--muted:#9AABA1;--line:#2A3530;--accent:#4BD99A;--chip:#1F2C26;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+
+header.top{padding-block:48px 28px;display:grid;gap:14px;max-width:760px}
+header.top h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+header.top p{color:var(--muted);max-width:62ch}
+
+/* narrative flow */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-block:8px 48px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start}
+.step b{font-size:14px}
+.step span{font-size:13px;color:var(--muted);line-height:1.45}
+.step .n{font-family:var(--display);font-weight:800;color:var(--accent);font-size:13px}
+.step.new{border-style:dashed;border-color:var(--accent)}
+.step.new .n::after{content:" · đề xuất thêm";font-weight:600;font-family:var(--body)}
+
+.sec-title{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-title h2{font-size:clamp(24px,3vw,32px)}
+.sec-title p{color:var(--muted);font-size:14px}
+
+/* option card */
+.opt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}
+@media (max-width:860px){.opt{grid-template-columns:1fr}}
+.spec{display:grid;gap:14px;align-content:start;min-width:0}
+.spec .tag{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:13px;color:var(--muted)}
+.spec .tag i{font-style:normal;background:var(--fg);color:var(--bg);border-radius:6px;padding:2px 8px;font-family:var(--display)}
+.spec h3{font-size:28px;font-weight:800}
+.spec .pitch{color:var(--muted)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{display:grid;gap:4px;font-size:11px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.sw div{width:46px;height:46px;border-radius:10px;border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+ul.anims{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.fit{font-size:13px;background:var(--chip);border-radius:10px;padding:10px 12px}
+
+/* preview frame */
+.frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);box-shadow:0 18px 40px -24px rgba(0,0,0,.35);min-width:0}
+.bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.bar span{margin-left:10px;background:var(--chip);border-radius:6px;padding:2px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pv{position:relative;height:420px;overflow:hidden;isolation:isolate}
+
+/* ========== A · MÙA GẶT ========== */
+.A{--g:#0B3D2E;--lime:#C6F432;--mint:#E9FBEF;--coral:#FF7A59;--bean:#6B3E26;background:var(--mint);color:var(--g);font-family:"Be Vietnam Pro",sans-serif}
+.A nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;font-size:12px;font-weight:600}
+.A nav b{font-family:"Fraunces",serif;font-size:16px}
+.A nav .links{display:flex;gap:14px;opacity:.75}
+.A .hero{display:grid;grid-template-columns:1.2fr 1fr;padding:6px 22px;gap:10px;align-items:center}
+.A .kicker{display:inline-block;background:var(--lime);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700}
+.A h4{font-family:"Fraunces",serif;font-weight:800;font-size:clamp(28px,3.6vw,40px);line-height:1.02;margin:10px 0 8px}
+.A h4 em{font-style:normal;color:var(--coral);display:inline-block;animation:aWord 4s ease-in-out infinite}
+.A .lede{font-size:12px;opacity:.8;max-width:30ch}
+.A .sprout{width:100%;height:220px}
+.A .sprout path{fill:none;stroke:var(--g);stroke-width:4;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:aGrow 5s ease-out infinite}
+.A .sprout .leaf{fill:var(--lime);stroke:var(--g);stroke-width:3;transform-box:fill-box;transform:scale(0);animation:aLeaf 5s ease-out infinite}
+.A .sprout .leaf.r{transform-origin:left bottom;animation-delay:.25s}
+.A .sprout .leaf.l{transform-origin:right bottom;animation-delay:.6s}
+.A .sprout .berry{fill:var(--coral);transform-box:fill-box;transform-origin:center;transform:scale(0);animation:aBerry 5s ease-out infinite}
+.A .soil{fill:var(--bean)}
+.A .bean{position:absolute;width:14px;height:20px;border-radius:50%;background:var(--bean);animation:aFloat 6s ease-in-out infinite}
+.A .bean::after{content:"";position:absolute;left:50%;top:15%;bottom:15%;width:2px;background:#E9C9A8;transform:translateX(-50%) rotate(8deg);border-radius:2px}
+.A .vine{position:absolute;left:22px;right:22px;bottom:22px;display:grid;gap:8px}
+.A .vine .lbl{display:flex;justify-content:space-between;font-size:11px;font-weight:700}
+.A .vine .track{height:10px;border-radius:99px;background:#fff;overflow:hidden}
+.A .vine .fill{height:100%;width:0;background:linear-gradient(90deg,var(--g),#2E8B57 60%,var(--lime));border-radius:99px;animation:aFill 5s ease-out infinite}
+.A .cards{display:flex;gap:8px}
+.A .cards div{flex:1;background:#fff;border-radius:10px;padding:8px;font-size:10px;font-weight:600;transform:translateY(16px);opacity:0;animation:aCard 5s ease-out infinite}
+.A .cards div:nth-child(2){animation-delay:.15s}.A .cards div:nth-child(3){animation-delay:.3s}.A .cards div:nth-child(4){animation-delay:.45s}
+.A .cards small{display:block;font-size:9px;opacity:.6;font-weight:500}
+@keyframes aGrow{0%{stroke-dashoffset:300}40%,100%{stroke-dashoffset:0}}
+@keyframes aLeaf{0%,30%{transform:scale(0)}50%,100%{transform:scale(1)}}
+@keyframes aBerry{0%,55%{transform:scale(0)}68%{transform:scale(1.3)}75%,100%{transform:scale(1)}}
+@keyframes aFill{0%{width:0}60%,100%{width:72%}}
+@keyframes aCard{0%,35%{transform:translateY(16px);opacity:0}55%,100%{transform:none;opacity:1}}
+@keyframes aFloat{0%,100%{transform:translateY(0) rotate(-20deg)}50%{transform:translateY(-14px) rotate(25deg)}}
+@keyframes aWord{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-2px)}}
+
+/* ========== B · BENTO POP ========== */
+.B{--ink:#141414;--paper:#F6F5EF;--blue:#2B59FF;--tang:#FF8A00;--pink:#FF5DA2;--lemon:#FFE14D;background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;padding:14px}
+.B .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;height:calc(100% - 44px)}
+.B .t{border:2px solid var(--ink);border-radius:16px;padding:12px;box-shadow:4px 4px 0 var(--ink);position:relative;overflow:hidden;transform:scale(.6);opacity:0;animation:bPop 6s cubic-bezier(.34,1.56,.64,1) infinite;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.B .t:hover{transform:rotate(-2deg) scale(1.03)!important}
+.B .t1{grid-column:1/3;grid-row:1/3;background:var(--blue);color:#fff}
+.B .t2{grid-column:3/5;grid-row:1/2;background:var(--lemon);animation-delay:.1s}
+.B .t3{grid-column:3/4;grid-row:2/4;background:var(--pink);animation-delay:.2s}
+.B .t4{grid-column:4/5;grid-row:2/3;background:#fff;animation-delay:.3s}
+.B .t5{grid-column:1/2;grid-row:3/5;background:var(--tang);animation-delay:.4s}
+.B .t6{grid-column:2/3;grid-row:3/5;background:#fff;animation-delay:.5s}
+.B .t7{grid-column:4/5;grid-row:3/5;background:var(--ink);color:var(--lemon);animation-delay:.6s}
+.B .t8{grid-column:3/4;grid-row:4/5;background:var(--lemon);animation-delay:.7s}
+.B h4{font-size:clamp(20px,2.6vw,30px);font-weight:800;line-height:1;margin:0}
+.B .small{font-size:11px;font-weight:500;opacity:.85}
+.B .big{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1}
+.B .face{position:absolute;right:10px;bottom:10px;width:54px;height:54px;border-radius:50%;background:var(--lemon);border:2px solid var(--ink);display:grid;place-items:center;font-size:24px;animation:bWave 2s ease-in-out infinite}
+.B .marq{position:absolute;left:0;right:0;bottom:0;height:30px;background:var(--ink);color:var(--paper);display:flex;align-items:center;overflow:hidden;font-weight:800;font-size:13px;letter-spacing:.04em}
+.B .marq div{display:flex;gap:28px;white-space:nowrap;animation:bMarq 14s linear infinite;padding-left:28px}
+.B .star{position:absolute;width:40px;height:40px;right:-6px;top:-6px;background:var(--lemon);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:bSpin 6s linear infinite}
+@keyframes bPop{0%{transform:scale(.6);opacity:0}12%,100%{transform:scale(1);opacity:1}}
+@keyframes bMarq{to{transform:translateX(-50%)}}
+@keyframes bSpin{to{transform:rotate(360deg)}}
+@keyframes bWave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+
+/* ========== C · TUYẾN TÀU ========== */
+.C{--night:#0D1330;--mint:#3DF5C4;--pink:#FF5C8A;--sun:#FFD23F;--sky:#7AA7FF;--txt:#E9EEFF;background:radial-gradient(120% 90% at 80% 0%,#1C2766 0%,var(--night) 55%);color:var(--txt);font-family:"Lexend",sans-serif}
+.C .head{padding:18px 22px 0;display:flex;justify-content:space-between;align-items:start;gap:12px}
+.C h4{font-size:clamp(22px,2.8vw,32px);font-weight:800;margin:0;line-height:1.05}
+.C h4 span{color:var(--mint)}
+.C .board{font-size:10px;background:#000;border-radius:8px;padding:6px 10px;color:var(--sun);font-variant-numeric:tabular-nums;letter-spacing:.08em;text-align:right;line-height:1.5;white-space:nowrap}
+.C .board b{display:block;font-size:14px;animation:cBlink 1s steps(2) infinite}
+.C svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:78%}
+.C .line{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.C .line.m{stroke:var(--mint)}
+.C .line.p{stroke:var(--pink);stroke-dasharray:3 12;stroke-width:5;opacity:.6}
+.C .st circle{fill:var(--night);stroke:var(--txt);stroke-width:3}
+.C .st text{fill:var(--txt);font-size:12px;font-family:"Lexend",sans-serif;font-weight:600}
+.C .st text.d{fill:var(--sky);font-size:10px;font-weight:400}
+.C .st.lit circle{animation:cLit 8s linear infinite}
+.C .train{fill:var(--sun);filter:drop-shadow(0 0 8px var(--sun))}
+@keyframes cBlink{50%{opacity:.4}}
+@keyframes cLit{0%,100%{fill:var(--night)}}
+
+/* ========== D · GIÁNG SINH ========== */
+.D{--pine:#0E3B2E;--pine2:#15553F;--candy:#FF4D5E;--gold:#F6C453;--snow:#F4FBFF;--mint:#8BE8CB;background:linear-gradient(180deg,#0A2A21 0%,var(--pine) 60%,var(--pine2) 100%);color:var(--snow);font-family:"Be Vietnam Pro",sans-serif}
+.D canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.D .hero{display:grid;grid-template-columns:1.1fr 1fr;padding:22px;gap:8px;align-items:center;height:62%}
+.D .script{font-family:"Dancing Script",cursive;color:var(--gold);font-size:20px}
+.D h4{font-family:"Playfair Display",serif;font-size:clamp(26px,3.4vw,40px);line-height:1.02;margin:2px 0 8px}
+.D h4 i{color:var(--candy)}
+.D .lede{font-size:12px;opacity:.8;max-width:30ch}
+.D .tree{position:relative;height:210px;display:grid;justify-items:center;align-content:end}
+.D .tree .tier{width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-bottom:solid var(--mint);margin-top:-22px;position:relative}
+.D .tree .tier:nth-child(2){border-width:0 50px 60px;border-bottom-color:#5FD3AE}
+.D .tree .tier:nth-child(3){border-width:0 70px 72px;border-bottom-color:#3FBF96}
+.D .tree .tier:nth-child(4){border-width:0 90px 80px;border-bottom-color:#2AA27E}
+.D .tree .trunk{width:22px;height:20px;background:#8B5A3C;border-radius:0 0 4px 4px}
+.D .tree .topstar{width:30px;height:30px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:dStar 3s ease-in-out infinite;margin-bottom:12px;z-index:2}
+.D .bulb{position:absolute;width:9px;height:9px;border-radius:50%;animation:dTwinkle 1.6s ease-in-out infinite}
+.D .gifts{position:absolute;left:22px;right:22px;bottom:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.D .gift{position:relative;height:84px;cursor:pointer}
+.D .gift .box{position:absolute;inset:22px 6px 0;border-radius:6px;background:var(--c)}
+.D .gift .box::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:var(--gold)}
+.D .gift .lid{position:absolute;left:0;right:0;top:10px;height:16px;border-radius:5px;background:var(--c);filter:brightness(1.12);transition:transform .45s cubic-bezier(.34,1.56,.64,1);animation:dHop 4s ease-in-out infinite;animation-delay:var(--d)}
+.D .gift .lid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10px;transform:translateX(-50%);background:var(--gold)}
+.D .gift .lid::after{content:"";position:absolute;left:50%;top:-12px;width:26px;height:14px;transform:translateX(-50%);border:4px solid var(--gold);border-bottom:0;border-radius:14px 14px 0 0}
+.D .gift .name{position:absolute;left:0;right:0;top:40px;text-align:center;font-size:10px;font-weight:700;color:var(--pine);opacity:0;transform:translateY(8px);transition:.35s;z-index:1}
+.D .gift .name span{background:var(--snow);border-radius:6px;padding:2px 6px}
+.D .gift:hover .lid,.D .gift:focus-visible .lid{transform:translateY(-26px) rotate(-14deg);animation:none}
+.D .gift:hover .name,.D .gift:focus-visible .name{opacity:1;transform:translateY(-34px)}
+.D .gift:focus-visible{outline:2px dashed var(--gold);outline-offset:4px;border-radius:8px}
+.D .hint{position:absolute;right:22px;top:16px;font-size:10px;opacity:.7}
+@keyframes dStar{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(12deg)}}
+@keyframes dTwinkle{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
+@keyframes dHop{0%,80%,100%{transform:none}86%{transform:translateY(-8px) rotate(-4deg)}92%{transform:translateY(0)}}
+
+/* ========== EXTENDED PAGES ========== */
+.ext{border-top:1px solid var(--line);padding-block:32px 8px}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media (max-width:860px){.pages{grid-template-columns:1fr}}
+.pg{margin:0;display:grid;gap:8px;min-width:0}
+.pg .pv{height:360px;cursor:pointer}
+.pg figcaption{font-size:13px;color:var(--muted)}
+.pg figcaption b{color:var(--fg)}
+
+/* B pages */
+.B.bp{display:grid;gap:10px}
+.B .bt{border:2px solid var(--ink);border-radius:16px;padding:12px;box-shadow:4px 4px 0 var(--ink);position:relative;overflow:hidden;min-width:0;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.B .bt:hover{transform:rotate(-1.5deg) scale(1.02)}
+.pg.play .pop{animation:bIn .7s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes bIn{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+.B .lab{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;opacity:.75;margin:0 0 4px}
+.B .av{width:64px;height:64px;border-radius:50%;background:var(--lemon);border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:24px;color:var(--ink);animation:bWave 3s ease-in-out infinite;margin-bottom:10px}
+.B .chips{display:flex;flex-wrap:wrap;gap:6px}
+.B .chip{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700;background:var(--cb,#fff);transform:rotate(var(--r,0deg))}
+.b1{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:repeat(3,1fr);grid-template-areas:"a a b" "a a c" "d e c"}
+.b2{grid-template-columns:repeat(3,1fr);grid-template-rows:1.3fr 1fr 34px;grid-template-areas:"h h s" "p c k" "v v v"}
+.B .org{display:grid;gap:3px;font-size:11px;font-weight:700}
+.B .org span{border:2px solid var(--ink);border-radius:8px;padding:1px 7px;justify-self:start;background:#fff}
+.B .org span:nth-child(2){margin-left:10px}.B .org span:nth-child(3){margin-left:20px}
+.B .org span:last-child{margin-left:30px;background:var(--pink);animation:bBlink 1.2s ease-in-out infinite}
+@keyframes bBlink{50%{transform:scale(1.12) rotate(-3deg)}}
+.B .dots{background-image:radial-gradient(var(--ink) 18%,transparent 20%);background-size:12px 12px;background-color:var(--lemon)}
+.B .mq{padding:0;display:flex;align-items:center;background:var(--ink);color:var(--paper);font-weight:800;font-size:12px}
+.B .mq div{display:flex;gap:24px;white-space:nowrap;animation:bMarq 12s linear infinite;padding-left:24px}
+.b3{grid-template-rows:26px 1fr 1fr;grid-template-columns:1fr 1fr}
+.b3 .hd{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.b3 .hd small{font-size:11px;font-weight:600;opacity:.7}
+.B .flip{perspective:900px;min-width:0}
+.B .flip .in{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.34,1.4,.64,1);transform-style:preserve-3d}
+.B .flip:hover .in,.B .flip:focus-visible .in{transform:rotateY(180deg)}
+.B .flip:focus-visible{outline:2px dashed var(--blue);outline-offset:3px;border-radius:16px}
+.B .fc{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ink);border-radius:16px;padding:10px 12px;box-shadow:4px 4px 0 var(--ink);display:grid;align-content:space-between;overflow:hidden}
+.B .fc.back{transform:rotateY(180deg);background:var(--ink);color:var(--lemon)}
+.B .num{font-size:34px;font-weight:800;line-height:1}
+.B .fc b{font-size:13px;line-height:1.2}
+.b4{grid-template-columns:repeat(3,1fr);grid-template-rows:.8fr 1.4fr 1fr;grid-template-areas:"t t m" "s s m" "x y z"}
+.B .bars{display:flex;align-items:end;gap:6px;height:calc(100% - 20px)}
+.B .bars span{flex:1;border:2px solid var(--ink);border-radius:6px 6px 0 0;background:var(--c);height:var(--h);transform-origin:bottom;animation:bBar 2.4s cubic-bezier(.34,1.56,.64,1) infinite alternate;animation-delay:calc(var(--k)*.12s)}
+@keyframes bBar{from{transform:scaleY(.25)}}
+.B p.txt{font-size:11px;line-height:1.35;font-weight:500}
+.b5{grid-template-rows:1fr 1.35fr}
+.b5 .r4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.b5 .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.B .stripe{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff;margin-top:8px}
+.B .stripe i{display:block;height:100%;width:var(--w);background:repeating-linear-gradient(-45deg,var(--ink) 0 6px,var(--lemon) 6px 12px);background-size:17px 17px;animation:bStripe 1s linear infinite}
+@keyframes bStripe{to{background-position:17px 0}}
+.B.thanks{display:grid;place-items:center;align-content:center;text-align:center;gap:12px;background-image:linear-gradient(#14141412 1px,transparent 1px),linear-gradient(90deg,#14141412 1px,transparent 1px);background-size:24px 24px}
+.B .jump{font-size:clamp(44px,7vw,78px);font-weight:800;line-height:1;margin:0}
+.B .jump span{display:inline-block;-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink);animation:bJump 1.6s cubic-bezier(.34,1.56,.64,1) infinite;animation-delay:calc(var(--k)*.09s)}
+.B .jump span:nth-child(4n+1){color:var(--blue)}.B .jump span:nth-child(4n+2){color:var(--pink)}.B .jump span:nth-child(4n+3){color:var(--lemon)}.B .jump span:nth-child(4n){color:var(--tang)}
+@keyframes bJump{0%,55%,100%{transform:none}25%{transform:translateY(-16px) rotate(-6deg)}}
+.B .cta{border:2px solid var(--ink);border-radius:99px;padding:8px 18px;font:800 14px "Bricolage Grotesque",sans-serif;background:var(--lemon);color:var(--ink);box-shadow:4px 4px 0 var(--ink);animation:bPulse 1.6s ease-in-out infinite;cursor:pointer}
+@keyframes bPulse{50%{transform:scale(1.07)}}
+.B .stk{position:absolute;border:2px solid var(--ink);animation:aFloat 5s ease-in-out infinite}
+
+/* D pages */
+.D .dwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px;height:100%;align-items:center}
+.D .h{font-family:"Playfair Display",serif;font-size:clamp(22px,2.6vw,30px);line-height:1.05;margin:2px 0 8px}
+.D .h i{color:var(--candy)}
+.D .sm{font-size:12px;opacity:.85;line-height:1.5}
+.pg.play .dpop{animation:dIn .9s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i,0)*120ms)}
+@keyframes dIn{from{opacity:0;transform:translateY(18px)}}
+.D .meta{display:grid;gap:4px;margin-top:10px;font-size:11px}
+.D .meta span{border-left:2px solid var(--gold);padding-left:8px}
+.D .orns{position:relative;align-self:stretch;margin:-22px 0}
+.D .orn{position:absolute;top:0;display:grid;justify-items:center;transform-origin:top center;animation:dSwing 3.2s ease-in-out infinite}
+.D .orn::before{content:"";width:2px;height:var(--l);background:var(--gold);opacity:.7}
+.D .orn .ball{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffffffaa 0 7%,transparent 8%),var(--c);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--t,var(--pine));text-align:center;line-height:1.2;padding:6px;position:relative;box-shadow:0 10px 20px -8px #000a}
+.D .orn .ball::before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:16px;height:9px;background:var(--gold);border-radius:3px}
+@keyframes dSwing{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.D .globe{position:relative;width:180px;margin:auto;transition:transform .3s}
+.D .globe:hover{animation:dShake .5s ease-in-out 2}
+@keyframes dShake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.D .glass{width:180px;height:180px;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 25%,#ffffff50,#ffffff12 40%,#8BE8CB20 75%);border:2px solid #ffffff60}
+.D .glass .hill{position:absolute;left:-15%;right:-15%;bottom:-48px;height:100px;border-radius:50%;background:var(--snow)}
+.D .glass b{position:absolute;inset:0;display:grid;place-items:center;font:700 italic 26px "Playfair Display",serif;color:var(--gold);padding-bottom:20px}
+.D .gs{position:absolute;top:-6px;width:4px;height:4px;border-radius:50%;background:#fff;animation:gFall 3.4s linear infinite}
+@keyframes gFall{to{transform:translate(12px,190px)}}
+.D .gbase{width:130px;height:28px;margin:-8px auto 0;background:linear-gradient(var(--candy),#B3243A);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.D .frosts{display:grid;gap:8px;margin-top:10px}
+.D .frost{background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(6px);border-radius:12px;padding:8px 12px;font-size:11px;line-height:1.4}
+.D .frost b{color:var(--gold);font-size:12px;display:block}
+.D .dcol{display:grid;grid-template-rows:auto 1fr;gap:14px;padding:22px;height:100%}
+.D .advent{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;perspective:900px;padding-bottom:4px}
+.D .dw{position:relative;border-radius:12px;background:var(--snow);color:var(--pine);display:grid;place-items:center;align-content:center;text-align:center;font-size:11px;font-weight:700;padding:8px;gap:4px;cursor:pointer}
+.D .dw em{font-style:normal;font:700 20px "Playfair Display",serif;color:var(--candy)}
+.D .door{position:absolute;inset:0;border-radius:12px;background:var(--c);transform-origin:left center;transition:transform .8s cubic-bezier(.3,1.35,.5,1);display:grid;place-items:center;font:700 36px "Playfair Display",serif;color:var(--gold);box-shadow:inset 0 0 0 3px #ffffff30,inset 0 0 0 6px var(--c),inset 0 0 0 7px #F6C45388;backface-visibility:hidden}
+.D .door::after{content:"";position:absolute;right:10px;top:50%;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.D .dw:hover .door,.D .dw:focus-visible .door{transform:rotateY(-108deg)}
+.D .dw:focus-visible{outline:2px dashed var(--gold);outline-offset:4px}
+.D .letter{position:absolute;inset:18px;background:var(--snow);color:var(--pine);border-radius:12px;padding:18px;overflow:hidden;display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.D .rib{position:absolute;right:-38px;top:22px;width:150px;height:18px;background:var(--candy);transform:rotate(45deg)}
+.D .letter h5{margin:0 0 8px;font:700 22px/1.1 "Playfair Display",serif}
+.D .letter .k{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--candy)}
+.D .letter p{font-size:11px;line-height:1.4;margin-bottom:6px}
+.D .tags{display:flex;gap:5px;flex-wrap:wrap}
+.D .tags span{font-size:10px;font-weight:700;background:var(--pine);color:var(--snow);border-radius:99px;padding:2px 8px}
+.D .big{font:700 46px/1 "Playfair Display",serif;color:var(--candy)}
+.D .mbars{display:flex;align-items:end;gap:5px;height:70px;margin-top:10px}
+.D .mbars span{flex:1;background:var(--c,var(--pine2));border-radius:4px 4px 0 0;height:var(--h);transform-origin:bottom;animation:bBar 2.6s ease-in-out infinite alternate;animation-delay:calc(var(--k)*.15s)}
+.D .stamp{position:absolute;right:20px;bottom:18px;border:3px solid var(--candy);color:var(--candy);font-weight:800;font-size:12px;letter-spacing:.1em;padding:4px 10px;border-radius:8px;transform:rotate(-12deg)}
+.pg.play .stamp{animation:dStamp .6s cubic-bezier(.3,1.6,.5,1) .5s backwards}
+@keyframes dStamp{from{transform:rotate(-12deg) scale(2.6);opacity:0}}
+.D .canes{display:grid;gap:9px;margin-top:6px}
+.D .cane-row{display:grid;gap:3px;font-size:11px}
+.D .cane-row div{display:flex;justify-content:space-between}
+.D .track{height:12px;border-radius:99px;background:#ffffff1c;overflow:hidden}
+.D .cane{height:100%;width:var(--w);border-radius:99px;background:repeating-linear-gradient(-45deg,var(--candy) 0 7px,var(--snow) 7px 14px);background-size:19.8px 19.8px;animation:dCane 1s linear infinite}
+@keyframes dCane{to{background-position:19.8px 0}}
+.D .wish{background:#FFF8E8;color:#3B2A1C;border-radius:6px;padding:14px 16px;transform:rotate(2deg);box-shadow:0 14px 30px -12px #000b;display:grid;gap:8px}
+.D .wish h6{margin:0;font:700 22px "Dancing Script",cursive;color:#B3243A}
+.D .wish label{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:11px;line-height:1.35;align-items:start}
+.D .wish svg{width:18px;height:18px;border:1.5px solid #3B2A1C;border-radius:4px}
+.D .wish path{fill:none;stroke:#0E8F5B;stroke-width:3;stroke-linecap:round;stroke-dasharray:20}
+.pg.play .wish path{animation:dCheck .5s ease-out backwards;animation-delay:calc(.6s + var(--k)*.35s)}
+@keyframes dCheck{from{stroke-dashoffset:20}}
+.D .moon{position:absolute;right:12%;top:12%;width:54px;height:54px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 40px 10px #F6C45355}
+.D .sleigh{position:absolute;top:18%;left:0;font-size:24px;animation:dSleigh 9s linear infinite;white-space:nowrap}
+@keyframes dSleigh{from{transform:translate(-120px,20px)}50%{transform:translate(50cqw,-6px)}to{transform:translate(110cqw,14px)}}
+.D.fin{container-type:inline-size;display:grid;place-items:center;align-content:center;text-align:center;gap:6px;padding:22px}
+.D .thx{font:700 clamp(56px,8vw,88px)/1 "Dancing Script",cursive;color:var(--gold);text-shadow:0 0 24px #F6C45366}
+.D .dcta{margin-top:8px;border:0;border-radius:99px;padding:9px 18px;font:700 13px "Be Vietnam Pro",sans-serif;background:var(--candy);color:#fff;box-shadow:0 0 0 0 #FF4D5E88;animation:dRing 1.8s ease-out infinite;cursor:pointer}
+@keyframes dRing{70%{box-shadow:0 0 0 14px #FF4D5E00}100%{box-shadow:0 0 0 0 #FF4D5E00}}
+
+@media (max-width:560px){
+  .D .dwrap{grid-template-columns:1fr}
+  .D .orns,.D .globe,.D .wish{display:none}
+  .D .letter{grid-template-columns:1fr}.D .letter>div:last-of-type{display:none}
+  .b1,.b2,.b4{grid-template-columns:1fr 1fr}
+  .b1{grid-template-areas:"a b" "a c" "d c"}.b1 .e{display:none}
+  .b2{grid-template-areas:"h h" "s p" "v v"}.b2 .c,.b2 .k{display:none}
+  .b4{grid-template-areas:"t m" "s m" "x z"}.b4 .y{display:none}
+  .b5 .r4{grid-template-columns:1fr 1fr}.b5 .r4 .bt:nth-child(n+3){display:none}
+  .b5 .r3 .bt:nth-child(3){display:none}.b5 .r3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .A .hero,.D .hero{grid-template-columns:1fr}
+  .A .sprout{display:none}
+  .D .tree{display:none}
+  .A .cards div:nth-child(n+3){display:none}
+  .C .board{display:none}
+}
+
+.next{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px}
+.next h2{font-size:24px}
+.next ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.next code{background:var(--chip);border-radius:6px;padding:1px 6px;font-size:13px}
+
+@media (prefers-reduced-motion:reduce){
+  .pv *,.pv *::before,.pv *::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Brainstorm · Bước 1 trước khi build</span>
+    <h1>Hành trình thử việc tại Phúc Sinh: chọn 1 trong 4 hướng giao diện</h1>
+    <p>Mỗi option bên dưới là bản preview chạy thật (animation đang chạy, có thể hover). Bạn chọn 1 hướng, hoặc ghép (ví dụ: bố cục của B + màu của A). Nội dung trong preview là mẫu; số liệu và 4 dự án sẽ thay bằng thông tin bạn gửi.</p>
+    <p><a href="#extB" style="color:var(--accent);font-weight:700">Xem 6 trang chi tiết của Option B ↓</a> &nbsp;·&nbsp; <a href="#extD" style="color:var(--accent);font-weight:700">6 trang của Option D ↓</a></p>
+  </header>
+
+  <div class="sec-title">
+    <div><span class="eyebrow">Mạch trình bày đề xuất</span><h2>Câu chuyện dẫn sếp đến quyết định “Pass”</h2></div>
+    <p>Áp dụng chung cho cả 4 option</p>
+  </div>
+  <div class="flow">
+    <div class="step"><span class="n">1 · Mở màn</span><b>Hero</b><span>Tên, vị trí, ngày bắt đầu, “X ngày thử việc” đếm ngược/đếm lên.</span></div>
+    <div class="step"><span class="n">2</span><b>Về tôi</b><span>Giới thiệu bản thân, role, các trách nhiệm chính (dạng thẻ/icon).</span></div>
+    <div class="step"><span class="n">3</span><b>Phúc Sinh</b><span>Tầm nhìn, lĩnh vực, giá trị cốt lõi; vị trí của team mình trong tập đoàn.</span></div>
+    <div class="step"><span class="n">4</span><b>4 dự án</b><span>Mỗi dự án: bối cảnh → việc tôi làm → kết quả đo được → ảnh chụp.</span></div>
+    <div class="step new"><span class="n">5</span><b>Con số tổng kết</b><span>Counter chạy số: số task, giờ tiết kiệm, người dùng, lỗi đã xử lý…</span></div>
+    <div class="step new"><span class="n">6</span><b>Bài học & 3 tháng tới</b><span>Cho sếp thấy kế hoạch đóng góp tiếp theo. Đây là phần giúp ra quyết định.</span></div>
+    <div class="step new"><span class="n">7 · Kết</span><b>Lời cảm ơn</b><span>Cảm ơn quản lý/đồng đội, hiệu ứng kết thúc ấn tượng.</span></div>
+  </div>
+
+  <div class="sec-title">
+    <div><span class="eyebrow">4 option giao diện</span><h2>Preview trực tiếp</h2></div>
+    <p>Tất cả đều có “chế độ thuyết trình”: bấm ← → để chuyển từng phần</p>
+  </div>
+
+  <!-- A -->
+  <section class="opt" id="optA">
+    <div class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>Option A · Mùa Gặt</span></div>
+      <div class="pv A">
+        <nav><b>Đăng Khoa.</b><div class="links"><span>Về tôi</span><span>Phúc Sinh</span><span>Dự án</span></div></nav>
+        <div class="hero">
+          <div>
+            <span class="kicker">Hồ sơ thử việc · 2026</span>
+            <h4>Gieo hạt 60 ngày,<br>gặt <em>4 dự án</em>.</h4>
+            <p class="lede">Từ ngày đầu nhận laptop đến những sản phẩm đang chạy thật tại Phúc Sinh.</p>
+          </div>
+          <svg class="sprout" viewBox="0 0 200 220" aria-hidden="true">
+            <ellipse class="soil" cx="100" cy="212" rx="80" ry="10"/>
+            <path d="M100 210 C100 170 96 140 104 100 C110 70 100 50 100 40"/>
+            <path class="leaf r" d="M104 120 C130 100 160 104 168 92 C150 130 120 132 104 120Z"/>
+            <path class="leaf l" d="M100 80 C76 60 44 64 36 52 C52 92 84 92 100 80Z"/>
+            <circle class="berry" cx="100" cy="34" r="10"/>
+            <circle class="berry" cx="116" cy="44" r="7" style="animation-delay:.15s"/>
+          </svg>
+        </div>
+        <span class="bean" style="left:46%;top:18%"></span>
+        <span class="bean" style="left:88%;top:12%;animation-delay:-2s"></span>
+        <span class="bean" style="left:60%;top:56%;animation-delay:-4s;width:10px;height:14px"></span>
+        <div class="vine">
+          <div class="cards"><div>Dự án 01<small>Hệ thống nội bộ</small></div><div>Dự án 02<small>Tự động hoá</small></div><div>Dự án 03<small>Dashboard</small></div><div>Dự án 04<small>Website</small></div></div>
+          <div class="lbl"><span>Tiến độ thử việc</span><span>Ngày 43 / 60</span></div>
+          <div class="track"><div class="fill"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="spec">
+      <span class="tag"><i>A</i> Tươi mát · gắn với ngành nông sản</span>
+      <h3>Mùa Gặt</h3>
+      <p class="pitch">Hành trình thử việc kể như một vụ mùa: gieo hạt (onboarding), nảy mầm (học hệ thống), ra trái (4 dự án). Liên tưởng trực tiếp đến hồ tiêu, cà phê của Phúc Sinh nên rất “đúng nhà”.</p>
+      <div class="swatches">
+        <div class="sw"><div style="background:#0B3D2E"></div>Rừng</div>
+        <div class="sw"><div style="background:#C6F432"></div>Chanh</div>
+        <div class="sw"><div style="background:#E9FBEF"></div>Bạc hà</div>
+        <div class="sw"><div style="background:#FF7A59"></div>San hô</div>
+        <div class="sw"><div style="background:#6B3E26"></div>Hạt cà phê</div>
+      </div>
+      <dl class="kv"><dt>Font</dt><dd>Fraunces (tiêu đề) + Be Vietnam Pro</dd><dt>Cảm giác</dt><dd>Trẻ, ấm, có chiều sâu câu chuyện</dd></dl>
+      <ul class="anims">
+        <li>Cây mầm tự vẽ (SVG line drawing) lớn dần theo scroll</li>
+        <li>Hạt cà phê, hạt tiêu bay lơ lửng (parallax)</li>
+        <li>Thanh tiến độ hình dây leo, mỗi dự án là một “trái” bật ra</li>
+      </ul>
+      <p class="fit">Hợp nhất nếu muốn sếp nhớ: “bạn này hiểu văn hoá công ty”.</p>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="opt" id="optB">
+    <div class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>Option B · Bento Pop</span></div>
+      <div class="pv B">
+        <div class="grid">
+          <div class="t t1"><p class="small">Xin chào, tôi là</p><h4>Đăng Khoa<br>IT @ Phúc Sinh</h4><div class="face" aria-hidden="true">👋</div></div>
+          <div class="t t2"><p class="small">Thử việc</p><div class="big"><span data-count="60">0</span> ngày</div></div>
+          <div class="t t3"><span class="star"></span><p class="small">Dự án hoàn thành</p><div class="big" style="font-size:clamp(40px,5vw,64px)"><span data-count="4">0</span></div></div>
+          <div class="t t4"><p class="small">Task</p><div class="big" style="font-size:24px"><span data-count="128">0</span>+</div></div>
+          <div class="t t5"><p class="small">Về</p><h4 style="font-size:18px">Phúc Sinh Group</h4></div>
+          <div class="t t6"><p class="small">Trách nhiệm</p><p style="font-size:12px;font-weight:600;line-height:1.35;margin-top:6px">Hạ tầng · Hỗ trợ · Phát triển</p></div>
+          <div class="t t7"><p class="small">Tiếp theo</p><h4 style="font-size:18px">3 tháng tới →</h4></div>
+          <div class="t t8"><p class="small">Đánh giá</p><h4 style="font-size:18px">✓ Pass?</h4></div>
+        </div>
+        <div class="marq"><div><span>REACT ✦ AUTOMATION ✦ DASHBOARD ✦ HỖ TRỢ NGƯỜI DÙNG ✦ BẢO MẬT ✦ CLOUD ✦</span><span>REACT ✦ AUTOMATION ✦ DASHBOARD ✦ HỖ TRỢ NGƯỜI DÙNG ✦ BẢO MẬT ✦ CLOUD ✦</span></div></div>
+      </div>
+    </div>
+    <div class="spec">
+      <span class="tag"><i>B</i> Năng động · Gen Z</span>
+      <h3>Bento Pop</h3>
+      <p class="pitch">Bố cục dạng hộp bento, mỗi ô là một thông tin. Viền đen dày, bóng đổ cứng, màu rực kiểu sticker. Nhìn là thấy trẻ, nhiều năng lượng; sếp lướt nhanh vẫn nắm được ý chính.</p>
+      <div class="swatches">
+        <div class="sw"><div style="background:#2B59FF"></div>Xanh điện</div>
+        <div class="sw"><div style="background:#FF8A00"></div>Cam</div>
+        <div class="sw"><div style="background:#FF5DA2"></div>Hồng</div>
+        <div class="sw"><div style="background:#FFE14D"></div>Vàng chanh</div>
+        <div class="sw"><div style="background:#141414"></div>Mực</div>
+      </div>
+      <dl class="kv"><dt>Font</dt><dd>Bricolage Grotesque</dd><dt>Cảm giác</dt><dd>Vui, táo bạo, dễ đọc lướt</dd></dl>
+      <ul class="anims">
+        <li>Các ô “bật” ra với hiệu ứng lò xo khi vào trang</li>
+        <li>Số đếm chạy (60 ngày, 4 dự án, 128 task)</li>
+        <li>Băng chữ kỹ năng chạy ngang; hover ô thì nghiêng nhẹ</li>
+      </ul>
+      <p class="fit">Hợp nếu sếp thích nhanh gọn, nhiều số liệu, ít chữ.</p>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="opt" id="optC">
+    <div class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>Option C · Tuyến Tàu</span></div>
+      <div class="pv C">
+        <div class="head">
+          <h4>Chuyến tàu<br><span>thử việc</span> của tôi</h4>
+          <div class="board">ĐIỂM ĐẾN<b>OFFICIAL ✓</b>GA HIỆN TẠI: DỰ ÁN 04</div>
+        </div>
+        <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="line p" d="M30 250 C120 250 120 120 220 150"/>
+          <path id="cRoute" class="line m" d="M40 230 L140 230 Q170 230 180 200 L210 130 Q220 100 250 100 L340 100 Q370 100 380 130 L410 200 Q420 230 450 230 L560 230"/>
+          <g class="st" data-at="0"><circle cx="40" cy="230" r="9"/><text x="24" y="262">Ngày 1</text><text class="d" x="24" y="276">Onboarding</text></g>
+          <g class="st" data-at="0.17"><circle cx="140" cy="230" r="9"/><text x="112" y="262">Dự án 01</text></g>
+          <g class="st" data-at="0.36"><circle cx="210" cy="130" r="9"/><text x="150" y="132" text-anchor="end" dx="44">Dự án 02</text></g>
+          <g class="st" data-at="0.55"><circle cx="340" cy="100" r="9"/><text x="312" y="82">Dự án 03</text></g>
+          <g class="st" data-at="0.74"><circle cx="410" cy="200" r="9"/><text x="424" y="196">Dự án 04</text></g>
+          <g class="st" data-at="1"><circle cx="560" cy="230" r="12"/><text x="520" y="262">Review</text><text class="d" x="520" y="276">Pass ✓</text></g>
+          <rect id="cTrain" class="train" x="-14" y="-7" width="28" height="14" rx="7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="spec">
+      <span class="tag"><i>C</i> Hiện đại · có tính kể chuyện</span>
+      <h3>Tuyến Tàu</h3>
+      <p class="pitch">Thời gian thử việc vẽ thành một tuyến metro. Mỗi dự án là một ga; khi cuộn trang, đoàn tàu chạy tới ga tiếp theo và mở ra chi tiết dự án. Ga cuối là “Review → Official”.</p>
+      <div class="swatches">
+        <div class="sw"><div style="background:#0D1330"></div>Đêm</div>
+        <div class="sw"><div style="background:#3DF5C4"></div>Mint neon</div>
+        <div class="sw"><div style="background:#FF5C8A"></div>Hồng</div>
+        <div class="sw"><div style="background:#FFD23F"></div>Vàng tín hiệu</div>
+        <div class="sw"><div style="background:#7AA7FF"></div>Trời</div>
+      </div>
+      <dl class="kv"><dt>Font</dt><dd>Lexend (tiêu đề + nội dung)</dd><dt>Cảm giác</dt><dd>Công nghệ, mạch lạc, có điểm nhấn</dd></dl>
+      <ul class="anims">
+        <li>Tàu chạy theo đường ray, đồng bộ với thanh cuộn (GSAP MotionPath)</li>
+        <li>Ga sáng lên khi tàu đi qua, mở thẻ dự án</li>
+        <li>Bảng điện tử lật chữ kiểu sân bay ở phần hero</li>
+      </ul>
+      <p class="fit">Hợp nhất cho thuyết trình: mạch thời gian rõ, dễ dẫn dắt từng dự án.</p>
+    </div>
+  </section>
+
+  <!-- D -->
+  <section class="opt" id="optD">
+    <div class="frame">
+      <div class="bar"><i></i><i></i><i></i><span>Option D · Quà Giáng Sinh</span></div>
+      <div class="pv D">
+        <canvas class="snow" aria-hidden="true"></canvas>
+        <span class="hint">Rê chuột vào hộp quà ↓</span>
+        <div class="hero">
+          <div>
+            <span class="script">Merry Christmas 2026</span>
+            <h4>4 món quà<br>sau <i>60 ngày</i><br>thử việc</h4>
+            <p class="lede">Gửi Ban lãnh đạo Phúc Sinh: mở từng hộp để xem tôi đã làm được gì.</p>
+          </div>
+          <div class="tree" aria-hidden="true">
+            <span class="topstar"></span>
+            <span class="tier" style="border-width:0 30px 40px"></span>
+            <span class="tier"></span><span class="tier"></span><span class="tier"></span>
+            <span class="trunk"></span>
+          </div>
+        </div>
+        <div class="gifts">
+          <div class="gift" tabindex="0" style="--c:#FF4D5E;--d:0s"><div class="lid"></div><div class="box"></div><div class="name"><span>Dự án 01</span></div></div>
+          <div class="gift" tabindex="0" style="--c:#F4FBFF;--d:.4s"><div class="lid"></div><div class="box"></div><div class="name"><span>Dự án 02</span></div></div>
+          <div class="gift" tabindex="0" style="--c:#8BE8CB;--d:.8s"><div class="lid"></div><div class="box"></div><div class="name"><span>Dự án 03</span></div></div>
+          <div class="gift" tabindex="0" style="--c:#F6C453;--d:1.2s"><div class="lid"></div><div class="box" style="--c:#FF4D5E"></div><div class="name"><span>Dự án 04</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="spec">
+      <span class="tag"><i>D</i> Theo mùa · trình bày đúng dịp cuối năm</span>
+      <h3>Quà Giáng Sinh</h3>
+      <p class="pitch">Giáng Sinh kiểu hiện đại, không cổ điển: xanh thông đậm, đỏ kẹo, vàng ánh kim, tuyết rơi. Mỗi dự án là một hộp quà, bấm vào thì nắp bật ra và thẻ dự án bay lên. Cây thông sáng dần đèn theo tiến độ.</p>
+      <div class="swatches">
+        <div class="sw"><div style="background:#0E3B2E"></div>Thông</div>
+        <div class="sw"><div style="background:#FF4D5E"></div>Đỏ kẹo</div>
+        <div class="sw"><div style="background:#F6C453"></div>Vàng kim</div>
+        <div class="sw"><div style="background:#8BE8CB"></div>Bạc hà</div>
+        <div class="sw"><div style="background:#F4FBFF"></div>Tuyết</div>
+      </div>
+      <dl class="kv"><dt>Font</dt><dd>Playfair Display + Dancing Script + Be Vietnam Pro</dd><dt>Cảm giác</dt><dd>Ấm áp, bất ngờ, đáng nhớ</dd></dl>
+      <ul class="anims">
+        <li>Tuyết rơi bằng canvas, gió đổi hướng theo chuột</li>
+        <li>Hộp quà mở nắp, thẻ dự án bay ra (kèm confetti)</li>
+        <li>Cây thông sáng thêm 1 tầng đèn mỗi khi xem xong 1 dự án; kết thúc bằng pháo hoa</li>
+      </ul>
+      <p class="fit">Hợp nếu buổi review rơi vào tháng 12: tạo ấn tượng mạnh và không khí vui.</p>
+    </div>
+  </section>
+
+  <!-- ===== B EXTENDED ===== -->
+  <section class="ext" id="extB">
+    <div class="sec-title">
+      <div><span class="eyebrow">Option B · mở rộng</span><h2>Bento Pop: 6 trang</h2></div>
+      <p>Animation phát lại khi cuộn tới, hoặc bấm vào khung</p>
+    </div>
+    <div class="pages">
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B · Trang 2 · Về tôi</span></div>
+          <div class="pv B bp b1">
+            <div class="bt pop" style="grid-area:a;background:var(--blue);color:#fff;--i:0">
+              <div class="av">ĐK</div>
+              <p class="lab">Xin chào, tôi là</p>
+              <h4>Đăng Khoa</h4>
+              <p class="small">IT Officer · Phúc Sinh Group</p>
+              <p class="small" style="margin-top:8px">Bắt đầu: dd/mm/2026 · Phòng IT</p>
+            </div>
+            <div class="bt pop" style="grid-area:b;background:var(--lemon);--i:1"><p class="lab">3 từ về tôi</p><p style="font-weight:800;font-size:14px;line-height:1.2">Tò mò. Chỉn chu. Mê tự động hoá.</p></div>
+            <div class="bt pop" style="grid-area:c;background:#fff;--i:2"><p class="lab">Trách nhiệm chính</p>
+              <div class="chips">
+                <span class="chip" style="--cb:var(--lemon);--r:-3deg">Hạ tầng IT</span>
+                <span class="chip" style="--cb:var(--pink);--r:2deg">Hỗ trợ người dùng</span>
+                <span class="chip" style="--cb:#BFD0FF;--r:-1deg">Công cụ nội bộ</span>
+                <span class="chip" style="--cb:#FFD3A1;--r:3deg">Bảo mật & sao lưu</span>
+              </div>
+            </div>
+            <div class="bt pop" style="grid-area:d;background:var(--pink);--i:3"><p class="lab">Đã hỗ trợ</p><div class="big" style="font-size:28px"><span data-cnt="200">200</span>+</div><p class="small">yêu cầu</p></div>
+            <div class="bt pop e" style="grid-area:e;background:var(--tang);--i:4"><p class="lab">Đang học</p><p style="font-weight:800;font-size:14px;line-height:1.2">SAP · Power BI</p></div>
+          </div>
+        </div>
+        <figcaption><b>Về tôi.</b> Avatar vẫy tay, các trách nhiệm là sticker dán lệch, số liệu tự đếm.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B · Trang 3 · Phúc Sinh</span></div>
+          <div class="pv B bp b2">
+            <div class="bt pop" style="grid-area:h;background:var(--blue);color:#fff;--i:0"><span class="star"></span><p class="lab">Tập đoàn</p><h4>Phúc Sinh Group</h4><p class="small" style="margin-top:6px;max-width:28ch">Nông sản Việt ra thế giới: hồ tiêu, cà phê, gia vị.</p></div>
+            <div class="bt pop" style="grid-area:s;background:#fff;--i:1"><p class="lab">Tôi ở đâu?</p><div class="org"><span>Tập đoàn</span><span>Khối Vận hành</span><span>Phòng IT</span><span>Tôi ✦</span></div></div>
+            <div class="bt pop dots" style="grid-area:p;--i:2"><p class="lab" style="background:var(--lemon);display:inline-block;padding:0 4px">Ngành hàng</p><h4 style="font-size:18px;background:var(--lemon);display:inline-block;padding:0 4px">Hồ tiêu</h4></div>
+            <div class="bt pop c" style="grid-area:c;background:var(--tang);--i:3"><p class="lab">Ngành hàng</p><h4 style="font-size:18px">Cà phê</h4></div>
+            <div class="bt pop k" style="grid-area:k;background:var(--pink);--i:4"><p class="lab">Ngành hàng</p><h4 style="font-size:18px">Gia vị</h4></div>
+            <div class="bt mq" style="grid-area:v"><div><span>HỒ TIÊU ✦ CÀ PHÊ ✦ GIA VỊ ✦ XUẤT KHẨU ✦ GIÁ TRỊ CỐT LÕI ✦</span><span>HỒ TIÊU ✦ CÀ PHÊ ✦ GIA VỊ ✦ XUẤT KHẨU ✦ GIÁ TRỊ CỐT LÕI ✦</span></div></div>
+          </div>
+        </div>
+        <figcaption><b>Phúc Sinh.</b> Sơ đồ “Tôi ở đâu?” nhấp nháy vị trí của bạn trong tập đoàn, ngành hàng chạy ngang.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B · Trang 4 · 4 dự án</span></div>
+          <div class="pv B bp b3">
+            <div class="hd"><span>4 dự án trong 60 ngày</span><small>Rê chuột để lật thẻ →</small></div>
+            <div class="flip pop" tabindex="0" style="--i:0"><div class="in"><div class="fc" style="background:var(--blue);color:#fff"><span class="num">01</span><b>Hệ thống ticket hỗ trợ IT</b></div><div class="fc back"><p class="lab">Kết quả</p><span class="num">-50%</span><b>thời gian xử lý yêu cầu</b></div></div></div>
+            <div class="flip pop" tabindex="0" style="--i:1"><div class="in"><div class="fc" style="background:var(--lemon)"><span class="num">02</span><b>Tự động hoá báo cáo bán hàng</b></div><div class="fc back"><p class="lab">Kết quả</p><span class="num">-70%</span><b>thời gian làm báo cáo</b></div></div></div>
+            <div class="flip pop" tabindex="0" style="--i:2"><div class="in"><div class="fc" style="background:var(--pink)"><span class="num">03</span><b>Dashboard kinh doanh</b></div><div class="fc back"><p class="lab">Kết quả</p><span class="num">12</span><b>phòng ban đang dùng</b></div></div></div>
+            <div class="flip pop" tabindex="0" style="--i:3"><div class="in"><div class="fc" style="background:var(--tang)"><span class="num">04</span><b>Cổng thông tin nội bộ</b></div><div class="fc back"><p class="lab">Kết quả</p><span class="num">1,2k</span><b>lượt truy cập / tháng</b></div></div></div>
+          </div>
+        </div>
+        <figcaption><b>Tổng quan dự án.</b> Mặt trước là tên dự án, lật sang mặt sau thấy ngay kết quả bằng con số.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B · Trang 5 · Chi tiết dự án</span></div>
+          <div class="pv B bp b4">
+            <div class="bt pop" style="grid-area:t;background:var(--lemon);--i:0"><p class="lab">Dự án 02</p><h4 style="font-size:20px">Tự động hoá báo cáo bán hàng</h4></div>
+            <div class="bt pop" style="grid-area:m;background:var(--pink);--i:1;display:grid;align-content:space-between"><div><p class="lab">Kết quả</p><div class="big" style="font-size:clamp(36px,4.4vw,52px)">-70%</div><p class="small">thời gian làm báo cáo mỗi tuần</p></div><span class="chip" style="justify-self:start">8 giờ → 2,5 giờ</span></div>
+            <div class="bt pop" style="grid-area:s;background:#fff;--i:2"><p class="lab">Ảnh chụp màn hình</p>
+              <div class="bars"><span style="--h:40%;--c:var(--blue);--k:0"></span><span style="--h:65%;--c:var(--lemon);--k:1"></span><span style="--h:50%;--c:var(--pink);--k:2"></span><span style="--h:85%;--c:var(--tang);--k:3"></span><span style="--h:70%;--c:var(--blue);--k:4"></span><span style="--h:95%;--c:var(--lemon);--k:5"></span></div>
+            </div>
+            <div class="bt pop" style="grid-area:x;background:var(--blue);color:#fff;--i:3"><p class="lab">Vấn đề</p><p class="txt">Báo cáo tổng hợp thủ công từ 5 file Excel.</p></div>
+            <div class="bt pop y" style="grid-area:y;background:var(--tang);--i:4"><p class="lab">Giải pháp</p><p class="txt">Luồng tự động lấy dữ liệu, gửi mail mỗi sáng.</p></div>
+            <div class="bt pop" style="grid-area:z;background:var(--ink);color:var(--lemon);--i:5"><p class="lab">Công nghệ</p><p class="txt" style="font-weight:700">Power Automate<br>Python · Power BI</p></div>
+          </div>
+        </div>
+        <figcaption><b>Chi tiết từng dự án.</b> Vấn đề → giải pháp → kết quả, biểu đồ trong ảnh chụp “nhún” liên tục.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B · Trang 6 · Tổng kết & 3 tháng tới</span></div>
+          <div class="pv B bp b5">
+            <div class="r4">
+              <div class="bt pop" style="background:var(--blue);color:#fff;--i:0"><p class="lab">Ngày</p><div class="big" style="font-size:30px" data-cnt="60">60</div></div>
+              <div class="bt pop" style="background:var(--lemon);--i:1"><p class="lab">Dự án</p><div class="big" style="font-size:30px" data-cnt="4">4</div></div>
+              <div class="bt pop" style="background:var(--pink);--i:2"><p class="lab">Task</p><div class="big" style="font-size:30px" data-cnt="128">128</div></div>
+              <div class="bt pop" style="background:var(--tang);--i:3"><p class="lab">Giờ tiết kiệm</p><div class="big" style="font-size:30px" data-cnt="96">96</div></div>
+            </div>
+            <div class="r3">
+              <div class="bt pop" style="background:#fff;--i:4"><p class="lab">Tháng 1</p><p class="txt" style="font-weight:700">Chuẩn hoá quy trình hỗ trợ IT</p><div class="stripe"><i style="--w:80%"></i></div></div>
+              <div class="bt pop" style="background:#fff;--i:5"><p class="lab">Tháng 2</p><p class="txt" style="font-weight:700">Mở rộng dashboard cho 3 phòng ban</p><div class="stripe"><i style="--w:45%"></i></div></div>
+              <div class="bt pop" style="background:var(--ink);color:var(--lemon);--i:6"><p class="lab">Tháng 3</p><p class="txt" style="font-weight:700">Đề xuất dự án tự động hoá mới</p><div class="stripe"><i style="--w:15%"></i></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Con số & kế hoạch.</b> Counter chạy số, lộ trình 3 tháng tới với thanh tiến độ sọc chuyển động.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>B · Trang 7 · Cảm ơn</span></div>
+          <div class="pv B thanks">
+            <span class="stk" style="left:8%;top:14%;width:34px;height:34px;border-radius:50%;background:var(--pink)"></span>
+            <span class="stk" style="right:10%;top:18%;width:30px;height:30px;background:var(--lemon);animation-delay:-2s;border-radius:6px"></span>
+            <span class="stk" style="left:14%;bottom:16%;width:40px;height:22px;border-radius:99px;background:var(--blue);animation-delay:-3s"></span>
+            <span class="stk" style="right:14%;bottom:20%;width:26px;height:26px;border-radius:50%;background:var(--tang);animation-delay:-1s"></span>
+            <p class="lab">Cảm ơn anh chị đã lắng nghe</p>
+            <h4 class="jump" aria-label="Cảm ơn!"><span style="--k:0">C</span><span style="--k:1">Ả</span><span style="--k:2">M</span>&nbsp;<span style="--k:3">Ơ</span><span style="--k:4">N</span><span style="--k:5">!</span></h4>
+            <p class="small" style="max-width:34ch">Sẵn sàng cho chặng tiếp theo cùng Phúc Sinh.</p>
+            <button class="cta" type="button">Pass thử việc ✓</button>
+          </div>
+        </div>
+        <figcaption><b>Kết.</b> Từng chữ nhảy lên theo nhịp, sticker trôi nổi, nút “Pass” phập phồng (bấm vào sẽ bắn confetti).</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- ===== D EXTENDED ===== -->
+  <section class="ext" id="extD">
+    <div class="sec-title">
+      <div><span class="eyebrow">Option D · mở rộng</span><h2>Quà Giáng Sinh: 6 trang</h2></div>
+      <p>Animation phát lại khi cuộn tới, hoặc bấm vào khung</p>
+    </div>
+    <div class="pages">
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>D · Trang 2 · Về tôi</span></div>
+          <div class="pv D">
+            <canvas class="snow" aria-hidden="true"></canvas>
+            <div class="dwrap">
+              <div>
+                <span class="script dpop" style="--i:0;display:block">Xin chào, tôi là</span>
+                <div class="h dpop" style="--i:1">Đăng Khoa</div>
+                <p class="sm dpop" style="--i:2">IT Officer tại Phúc Sinh Group. Mỗi quả châu trên cây là một trách nhiệm tôi đảm nhận.</p>
+                <div class="meta dpop" style="--i:3"><span>Bắt đầu: dd/mm/2026</span><span>Phòng IT · Văn phòng TP.HCM</span></div>
+              </div>
+              <div class="orns" aria-hidden="true">
+                <div class="orn" style="left:2%;--l:40px;--c:var(--candy);--t:#fff;animation-delay:0s"><div class="ball">Hạ tầng IT</div></div>
+                <div class="orn" style="left:27%;--l:110px;--c:var(--gold);animation-delay:-.8s"><div class="ball">Hỗ trợ người dùng</div></div>
+                <div class="orn" style="left:52%;--l:60px;--c:var(--mint);animation-delay:-1.6s"><div class="ball">Công cụ nội bộ</div></div>
+                <div class="orn" style="left:75%;--l:140px;--c:var(--snow);animation-delay:-2.4s"><div class="ball">Bảo mật & sao lưu</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Về tôi.</b> 4 trách nhiệm là 4 quả châu đung đưa, tuyết rơi nền.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>D · Trang 3 · Phúc Sinh</span></div>
+          <div class="pv D">
+            <canvas class="snow" aria-hidden="true"></canvas>
+            <div class="dwrap">
+              <div class="globe dpop" style="--i:0" title="Rê chuột để lắc quả cầu">
+                <div class="glass"><div class="hill"></div><b>Phúc Sinh</b>
+                  <span class="gs" style="left:20%;animation-delay:0s"></span><span class="gs" style="left:35%;animation-delay:-1s"></span><span class="gs" style="left:50%;animation-delay:-2.2s"></span><span class="gs" style="left:62%;animation-delay:-.6s"></span><span class="gs" style="left:75%;animation-delay:-1.8s"></span><span class="gs" style="left:28%;animation-delay:-2.8s"></span><span class="gs" style="left:44%;animation-delay:-1.4s"></span><span class="gs" style="left:82%;animation-delay:-.3s"></span>
+                </div>
+                <div class="gbase"></div>
+              </div>
+              <div>
+                <span class="script dpop" style="--i:1;display:block">Nơi tôi thuộc về</span>
+                <div class="h dpop" style="--i:2">Phúc Sinh Group</div>
+                <div class="frosts">
+                  <div class="frost dpop" style="--i:3"><b>Hồ tiêu</b>Ngành hàng xuất khẩu chủ lực</div>
+                  <div class="frost dpop" style="--i:4"><b>Cà phê</b>Từ vùng trồng đến thương hiệu</div>
+                  <div class="frost dpop" style="--i:5"><b>Gia vị</b>Quế, hồi, ớt cho thị trường quốc tế</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Phúc Sinh.</b> Quả cầu tuyết có tuyết bay bên trong, rê chuột vào thì quả cầu lắc. Thẻ thông tin dạng kính mờ.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>D · Trang 4 · 4 dự án</span></div>
+          <div class="pv D">
+            <canvas class="snow" aria-hidden="true"></canvas>
+            <div class="dcol">
+              <div class="dpop" style="--i:0"><span class="script">Lịch mùa Giáng Sinh</span><div class="h" style="margin:0">4 cánh cửa, <i>4 dự án</i></div></div>
+              <div class="advent">
+                <div class="dw dpop" tabindex="0" style="--i:1"><em>-50%</em>Ticket hỗ trợ IT<div class="door" style="--c:#C8283E">01</div></div>
+                <div class="dw dpop" tabindex="0" style="--i:2"><em>-70%</em>Tự động hoá báo cáo<div class="door" style="--c:#15553F">02</div></div>
+                <div class="dw dpop" tabindex="0" style="--i:3"><em>12</em>Dashboard kinh doanh<div class="door" style="--c:#B8862B">03</div></div>
+                <div class="dw dpop" tabindex="0" style="--i:4"><em>1,2k</em>Cổng nội bộ<div class="door" style="--c:#2A6F8F">04</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Tổng quan dự án.</b> Lịch Advent: rê chuột vào cánh cửa để mở, phía sau là tên dự án và kết quả.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>D · Trang 5 · Chi tiết dự án</span></div>
+          <div class="pv D">
+            <canvas class="snow" aria-hidden="true"></canvas>
+            <div class="letter dpop" style="--i:0">
+              <span class="rib" aria-hidden="true"></span>
+              <div>
+                <span class="k">Dự án 02</span>
+                <h5>Tự động hoá báo cáo bán hàng</h5>
+                <p><b>Vấn đề.</b> Báo cáo tổng hợp thủ công từ 5 file Excel mỗi tuần.</p>
+                <p><b>Giải pháp.</b> Luồng tự động lấy dữ liệu, dựng báo cáo, gửi mail mỗi sáng.</p>
+                <div class="tags"><span>Power Automate</span><span>Python</span><span>Power BI</span></div>
+              </div>
+              <div>
+                <span class="k">Kết quả</span>
+                <div class="big">-70%</div>
+                <p>8 giờ → 2,5 giờ mỗi tuần</p>
+                <div class="mbars"><span style="--h:90%;--c:var(--candy);--k:0"></span><span style="--h:70%;--k:1"></span><span style="--h:50%;--k:2"></span><span style="--h:35%;--k:3"></span><span style="--h:28%;--c:var(--gold);--k:4"></span></div>
+              </div>
+              <span class="stamp">HOÀN THÀNH</span>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Chi tiết từng dự án.</b> Thiệp quà có ruy băng, con dấu “Hoàn thành” đóng xuống khi trang hiện ra.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>D · Trang 6 · Tổng kết & 3 tháng tới</span></div>
+          <div class="pv D">
+            <canvas class="snow" aria-hidden="true"></canvas>
+            <div class="dwrap">
+              <div>
+                <span class="script dpop" style="--i:0;display:block">Nhìn lại 60 ngày</span>
+                <div class="h dpop" style="--i:1">Những con số</div>
+                <div class="canes">
+                  <div class="cane-row dpop" style="--i:2"><div><span>Dự án hoàn thành</span><b>4 / 4</b></div><div class="track"><div class="cane" style="--w:100%"></div></div></div>
+                  <div class="cane-row dpop" style="--i:3"><div><span>Task đã đóng</span><b>128</b></div><div class="track"><div class="cane" style="--w:85%"></div></div></div>
+                  <div class="cane-row dpop" style="--i:4"><div><span>Giờ tiết kiệm / tháng</span><b>96</b></div><div class="track"><div class="cane" style="--w:64%"></div></div></div>
+                  <div class="cane-row dpop" style="--i:5"><div><span>Mức hài lòng người dùng</span><b>4,8 / 5</b></div><div class="track"><div class="cane" style="--w:96%"></div></div></div>
+                </div>
+              </div>
+              <div class="wish dpop" style="--i:3">
+                <h6>Kế hoạch 3 tháng tới</h6>
+                <label><svg viewBox="0 0 18 18"><path style="--k:0" d="M4 9.5l3 3 7-7"/></svg>Chuẩn hoá quy trình hỗ trợ IT toàn công ty</label>
+                <label><svg viewBox="0 0 18 18"><path style="--k:1" d="M4 9.5l3 3 7-7"/></svg>Mở rộng dashboard cho 3 phòng ban</label>
+                <label><svg viewBox="0 0 18 18"><path style="--k:2" d="M4 9.5l3 3 7-7"/></svg>Đề xuất dự án tự động hoá mới cho Q1/2027</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption><b>Con số & kế hoạch.</b> Thanh tiến độ hình kẹo gậy chạy sọc; kế hoạch viết như thư gửi ông già Noel, từng dấu tick tự vẽ.</figcaption>
+      </figure>
+
+      <figure class="pg">
+        <div class="frame"><div class="bar"><i></i><i></i><i></i><span>D · Trang 7 · Cảm ơn</span></div>
+          <div class="pv D fin">
+            <canvas class="fw" aria-hidden="true"></canvas>
+            <span class="moon" aria-hidden="true"></span>
+            <span class="sleigh" aria-hidden="true">🦌🦌🛷</span>
+            <div class="thx dpop" style="--i:0">Cảm ơn</div>
+            <div class="h dpop" style="--i:1;font-size:20px">Ban lãnh đạo & đội ngũ Phúc Sinh</div>
+            <p class="sm dpop" style="--i:2;max-width:36ch">Chúc mọi người Giáng Sinh an lành và một năm 2027 thật bùng nổ.</p>
+            <button class="dcta dpop" type="button" style="--i:3">Mở món quà cuối: Pass ✓</button>
+          </div>
+        </div>
+        <figcaption><b>Kết.</b> Pháo hoa trên nền trời, xe tuần lộc bay ngang qua mặt trăng, nút “món quà cuối”.</figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <div class="next">
+    <span class="eyebrow">Bước tiếp theo</span>
+    <h2>Bạn chọn option nào?</h2>
+    <ol>
+      <li>Trả lời: <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code> hoặc kết hợp (vd. <code>C + tuyết của D</code>).</li>
+      <li>Gửi thông tin: họ tên, vị trí, ngày bắt đầu, danh sách trách nhiệm, ảnh chân dung (nếu muốn).</li>
+      <li>Chi tiết 4 dự án: tên, mục tiêu, vai trò của bạn, công nghệ, kết quả (càng có số càng tốt), ảnh chụp màn hình.</li>
+      <li>Thông tin Phúc Sinh muốn nhấn mạnh (năm thành lập, lĩnh vực, con số, giá trị cốt lõi) để số liệu chính xác.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // B: count-up numbers, loop with the pop animation
+  const counters = document.querySelectorAll('.B [data-count]');
+  const runCount = () => counters.forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 1200;
+    if (reduce) { el.textContent = to; return; }
+    const tick = now => { const p = Math.min((now - t0) / dur, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  runCount(); if (!reduce) setInterval(runCount, 6000);
+
+  // C: train runs along the route, stations light up
+  const route = document.getElementById('cRoute'), train = document.getElementById('cTrain');
+  const stations = [...document.querySelectorAll('.C .st')];
+  const len = route.getTotalLength();
+  const place = p => {
+    const pt = route.getPointAtLength(p * len), pt2 = route.getPointAtLength(Math.min(p * len + 1, len));
+    const ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+    train.setAttribute('transform', `translate(${pt.x} ${pt.y}) rotate(${ang})`);
+    stations.forEach(s => s.querySelector('circle').style.fill = p >= +s.dataset.at - 0.005 ? '#FFD23F' : '');
+  };
+  if (reduce) place(0.74);
+  else { const T = 8000; const loop = now => { const p = (now % T) / T; place(Math.min(p * 1.15, 1)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+  // D: tree bulbs
+  const tree = document.querySelector('.D .tree');
+  const cols = ['#FF4D5E', '#F6C453', '#F4FBFF', '#7AA7FF'];
+  [[50,60],[44,95],[58,92],[38,130],[52,128],[64,134],[32,170],[46,166],[58,172],[70,168]].forEach(([x, y], i) => {
+    const b = document.createElement('span'); b.className = 'bulb';
+    b.style.cssText = `left:calc(${x}% - 4px);top:${y}px;background:${cols[i % 4]};box-shadow:0 0 8px ${cols[i % 4]};animation-delay:${(i * 0.23) % 1.6}s`;
+    tree.appendChild(b);
+  });
+
+  // Shared: keep canvas sized to its preview, skip work while offscreen
+  const visible = new WeakMap();
+  const vis = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, e.isIntersecting)));
+  const sizer = (cv, ctx) => { const host = cv.parentElement; const s = { W: 0, H: 0 };
+    const f = () => { const r = devicePixelRatio || 1; s.W = host.clientWidth; s.H = host.clientHeight; cv.width = s.W * r; cv.height = s.H * r; ctx.setTransform(r, 0, 0, r, 0, 0); };
+    f(); addEventListener('resize', f); vis.observe(host); return s; };
+
+  // D: snowfall canvases, wind follows pointer
+  document.querySelectorAll('canvas.snow').forEach(cv => {
+    const ctx = cv.getContext('2d'), host = cv.parentElement, s = sizer(cv, ctx);
+    let wind = 0.3; const flakes = [];
+    for (let i = 0; i < 80; i++) flakes.push({ x: Math.random() * s.W, y: Math.random() * s.H, r: Math.random() * 2.4 + .6, v: Math.random() * .7 + .3, o: Math.random() * Math.PI * 2 });
+    host.addEventListener('pointermove', e => { const b = host.getBoundingClientRect(); wind = ((e.clientX - b.left) / b.width - .5) * 2; });
+    const draw = () => {
+      if (visible.get(host) !== false) {
+        ctx.clearRect(0, 0, s.W, s.H); ctx.fillStyle = 'rgba(244,251,255,.85)';
+        for (const f of flakes) {
+          if (!reduce) { f.o += .02; f.y += f.v; f.x += Math.sin(f.o) * .4 + wind * f.v; if (f.y > s.H) { f.y = -4; f.x = Math.random() * s.W; } if (f.x > s.W) f.x = 0; if (f.x < 0) f.x = s.W; }
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    draw();
+  });
+
+  // Burst particles: fireworks (D thank-you) and confetti (button clicks)
+  const fwCols = ['#F6C453', '#FF4D5E', '#8BE8CB', '#F4FBFF', '#7AA7FF'];
+  document.querySelectorAll('canvas.fw').forEach(cv => {
+    const ctx = cv.getContext('2d'), host = cv.parentElement, s = sizer(cv, ctx); let parts = [], t = 0;
+    const burst = (x, y, n = 46) => { const c = fwCols[Math.random() * fwCols.length | 0];
+      for (let i = 0; i < n; i++) { const a = Math.PI * 2 * i / n, sp = Math.random() * 2.2 + 1.2; parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c }); } };
+    host.querySelector('.dcta')?.addEventListener('click', e => { e.stopPropagation(); for (let i = 0; i < 5; i++) setTimeout(() => burst(s.W * (.2 + Math.random() * .6), s.H * (.15 + Math.random() * .4), 60), i * 160); });
+    if (reduce) { burst(s.W * .3, s.H * .3); burst(s.W * .7, s.H * .25); parts.forEach(p => { p.x += p.vx * 18; p.y += p.vy * 18; p.life = .8; }); }
+    const draw = () => {
+      if (visible.get(host) !== false) {
+        if (!reduce && ++t % 55 === 0) burst(s.W * (.12 + Math.random() * .76), s.H * (.12 + Math.random() * .38));
+        ctx.clearRect(0, 0, s.W, s.H);
+        parts = parts.filter(p => p.life > 0);
+        for (const p of parts) {
+          if (!reduce) { p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .985; p.life -= .012; }
+          ctx.globalAlpha = Math.max(p.life, 0); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      if (!reduce) requestAnimationFrame(draw);
+    };
+    draw();
+  });
+
+  // B thank-you: confetti from the Pass button (DOM pieces, no canvas)
+  document.querySelectorAll('.B .cta').forEach(btn => btn.addEventListener('click', e => {
+    e.stopPropagation(); if (reduce) return;
+    const host = btn.closest('.pv'), hb = host.getBoundingClientRect(), bb = btn.getBoundingClientRect();
+    const cols = ['#2B59FF', '#FF8A00', '#FF5DA2', '#FFE14D', '#141414'];
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('i');
+      p.style.cssText = `position:absolute;left:${bb.left - hb.left + bb.width / 2}px;top:${bb.top - hb.top}px;width:8px;height:12px;background:${cols[i % 5]};border:1.5px solid #141414;border-radius:2px;pointer-events:none`;
+      host.appendChild(p);
+      const dx = (Math.random() - .5) * hb.width, dy = -Math.random() * hb.height * .7 - 40;
+      p.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${dx}px,${dy}px) rotate(${Math.random() * 720}deg)`, offset: .5 }, { transform: `translate(${dx * 1.2}px,${hb.height}px) rotate(${Math.random() * 1080}deg)`, opacity: 0 }], { duration: 1600 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+    }
+  }));
+
+  // Extended pages: replay entrance animations + counters when scrolled to or clicked
+  const countIn = root => root.querySelectorAll('[data-cnt]').forEach(el => {
+    const to = +el.dataset.cnt, t0 = performance.now(); if (reduce) return;
+    const tick = now => { const p = Math.min((now - t0) / 1100, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  const play = fig => { if (reduce) return; fig.classList.remove('play'); void fig.offsetWidth; fig.classList.add('play'); countIn(fig); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(e.target); }), { threshold: .45 });
+  document.querySelectorAll('.pg').forEach(fig => { io.observe(fig); fig.querySelector('.pv').addEventListener('click', () => play(fig)); });
+})();
+</script>
