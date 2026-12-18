@@ -1,10 +1,5 @@
-<!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Hành Trình Thử Việc · Đăng Khoa</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hành Trình Thử Việc · Diệp Anh Thư</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -22,6 +17,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding-inline:16px;padding-block:0}
 h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.02;text-wrap:balance;font-weight:800}
+h3,h4{line-height:1.12}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -68,7 +64,7 @@ button{font:inherit;color:inherit}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* HERO */
-.hero{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(150px,auto));grid-template-areas:"a a b b" "a a c d" "e f f g"}
+.hero{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(150px,auto));grid-template-areas:"a a b b" "a a c d" "e f f f"}
 .hero .a{grid-area:a;background:var(--blue);color:var(--white);display:grid;align-content:space-between;gap:20px}
 .hero h1{font-size:clamp(48px,7.4vw,96px)}
 .hero .role{font-size:18px;font-weight:600}
@@ -93,12 +89,13 @@ button{font:inherit;color:inherit}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
 
 /* ABOUT */
-.about{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"bio bio w pic" "r1 r2 r3 r4" "tools tools tools tools"}
+.about{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"bio bio w pic" "r1 r2 r3 r4"}
 .about .bio{grid-area:bio}
 .about .bio p{font-size:17px;max-width:52ch}
 .about .w{grid-area:w;background:var(--lemon)}
 .about .w p{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.05}
-.about .pic{grid-area:pic;background:repeating-linear-gradient(-45deg,var(--pink) 0 14px,#ff7bb5 14px 28px);display:grid;place-items:center;min-height:200px}
+.about .pic{grid-area:pic;background:var(--pink);padding:0;min-height:280px}
+.about .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
 .about .pic span{background:var(--white);border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700}
 .resp{display:grid;gap:10px;align-content:start}
 .resp .ic{width:46px;height:46px;border:2px solid var(--ink);border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:20px;background:var(--white);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
@@ -163,6 +160,20 @@ button{font:inherit;color:inherit}
 .fc h3{font-size:24px}
 .fc .go{font-size:13px;font-weight:700;color:var(--paper)}
 
+/* PROJECT videos */
+.vp{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.vbox{padding:0;background:var(--ink)}
+.vbox:hover{transform:none;box-shadow:var(--sh)}
+.vbox video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}
+.vlist{display:grid;gap:10px}
+.vitem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;border:2px solid var(--ink);border-radius:14px;padding:9px 12px;background:var(--pc);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.vitem:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.vitem.on{transform:rotate(-1.5deg) scale(1.02);box-shadow:6px 6px 0 var(--ink)}
+.vitem b{font-family:var(--display);font-size:24px;font-weight:800;line-height:1}
+.vitem strong{display:block;font-size:15px;line-height:1.2}
+.vitem small{display:block;font-size:12px;font-weight:600;opacity:.85;margin-top:2px}
+.vitem em{font-style:normal;font-size:12px;font-weight:800;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:1px 8px}
+.vitem.on em{background:var(--lemon)}
 /* PROJECT detail */
 .pd{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"t t t m" "s s p m" "s s g r"}
 .pd .tt{grid-area:t;background:var(--pc)}
@@ -206,7 +217,7 @@ button{font:inherit;color:inherit}
 .road .pledge p{color:var(--paper);font-size:15px}
 
 /* EXPERIENCE */
-.exp{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-areas:"ph ph ph mood" "ph ph ph mood" "l1 l2 l3 q"}
+.exp{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"ph ph ph ph ph ph ph ph ph mood mood mood" "ph ph ph ph ph ph ph ph ph mood mood mood" "l1 l1 l1 l1 l2 l2 l2 l2 l3 l3 l3 l3"}
 .exp .ph{grid-area:ph;min-height:400px;background:var(--sky);background-image:radial-gradient(#14141418 1.5px,transparent 2px);background-size:18px 18px}
 .exp .ph:hover{transform:none;box-shadow:var(--sh)}
 .exp .ph .hint{position:absolute;right:16px;bottom:14px;font-size:13px;font-weight:700;background:var(--white);border:2px solid var(--ink);border-radius:99px;padding:2px 10px}
@@ -227,7 +238,7 @@ button{font:inherit;color:inherit}
 .sec.in .polaroid{animation:drop .8s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(.2s + var(--k) * 140ms)}
 @keyframes drop{from{transform:translateY(-60px) rotate(-20deg);opacity:0}}
 .exp .mood{grid-area:mood;display:grid;grid-template-rows:auto 1fr auto;gap:8px}
-.mood svg{width:100%;height:auto;overflow:visible}
+.mood svg{width:100%;height:auto;overflow:visible;align-self:center}
 .mood .area{fill:var(--lemon);opacity:.7}
 .mood .ln{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .sec.in .mood .ln{stroke-dasharray:1;animation:line 1.6s ease-out .3s backwards}
@@ -297,11 +308,12 @@ button{font:inherit;color:inherit}
 .bookev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-top:14px}
 .bk-stage{background:var(--bk-teal);display:grid;justify-items:center;gap:8px;text-align:center}
 .bk-stage .lab{justify-self:start}
-.book3d{position:relative;width:min(58%,220px);aspect-ratio:462/704;perspective:1400px;margin:22px 0 10px;cursor:pointer;outline-offset:10px}
+.book3d{position:relative;width:min(58%,220px);aspect-ratio:467/700;perspective:1400px;margin:22px 0 10px;cursor:pointer;outline:none!important}
+.book3d:focus,.book3d:focus-visible{outline:none!important}
 .book3d::after{content:"";position:absolute;left:4%;right:-6%;bottom:-9%;height:8%;border-radius:50%;background:#14141433;filter:blur(2px);animation:shadow 5s ease-in-out infinite}
 .book{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-26deg) rotateX(8deg);animation:bkFloat 5s ease-in-out infinite;transition:transform .9s cubic-bezier(.45,0,.25,1)}
 @keyframes bkFloat{50%{translate:0 -12px}}
-.book3d.open .book{transform:rotateY(-6deg) rotateX(4deg)}
+.book3d.open .book{transform:translateX(38%) scale(.86) rotateY(-6deg) rotateX(4deg)}
 .bk-back,.bk-cover img,.bk-page{border:2px solid var(--ink)}
 .bk-back{position:absolute;inset:0;background:var(--bk-deep);border-radius:3px 10px 10px 3px;transform:translateZ(-14px)}
 .bk-spine{position:absolute;top:0;bottom:0;left:0;width:30px;background:var(--bk-deep);border:2px solid var(--ink);transform-origin:left center;transform:translateZ(16px) rotateY(90deg)}
@@ -310,10 +322,15 @@ button{font:inherit;color:inherit}
 .pg-k{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
 .pg-t{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.05}
 .pg-s{font-size:13px;line-height:1.4}
+.bk-page.story{justify-items:center;text-align:center;gap:8px;container-type:inline-size}
+.bk-page.story .pg-t{font-size:clamp(11px,9cqw,20px);white-space:nowrap}
+.bk-page.story .pg-k{font-size:clamp(8px,6.5cqw,11px);white-space:nowrap}
+.pg-rose{width:48%;height:auto;display:block;opacity:0;transform:scale(.5) rotate(-14deg);transition:transform .8s .55s cubic-bezier(.3,1.4,.5,1),opacity .4s .55s}
+.book3d.open .pg-rose{opacity:1;transform:none}
 .bk-cover{position:absolute;inset:0;transform-origin:left center;transform:translateZ(17px) rotateY(0deg);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.55,0,.3,1)}
 .bk-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px 10px 10px 3px;backface-visibility:hidden;box-shadow:inset 8px 0 10px -6px #0006}
 .bk-inside{position:absolute;inset:0;background:var(--bk-lime);border:2px solid var(--ink);border-radius:10px 3px 3px 10px;transform:rotateY(180deg);backface-visibility:hidden;display:grid;place-items:center;align-content:center;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.2;text-align:center}
-.book3d.open .bk-cover{transform:translateZ(17px) rotateY(-150deg);transition:transform 1.1s cubic-bezier(.3,1.15,.5,1)}
+.book3d.open .bk-cover{transform:translateZ(17px) rotateY(-165deg);transition:transform 1.1s cubic-bezier(.3,1.15,.5,1)}
 .bk-stage:hover{transform:none;box-shadow:var(--sh)}
 .spark{position:absolute;font-size:22px;color:var(--white);-webkit-text-stroke:1.5px var(--ink);animation:twinkle 2s ease-in-out infinite;pointer-events:none}
 @keyframes twinkle{0%,100%{scale:.6;rotate:0deg;opacity:.5}50%{scale:1.15;rotate:45deg;opacity:1}}
@@ -358,6 +375,20 @@ button{font:inherit;color:inherit}
 @keyframes pulse{50%{scale:1.06}}
 .float{position:absolute;border:2px solid var(--ink);animation:bob 5s ease-in-out infinite}
 footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
+.cheers{position:absolute;left:18px;bottom:-8px;width:min(270px,25%);aspect-ratio:814/628;z-index:1;pointer-events:none}
+.cheers img{position:absolute;height:auto;display:block}
+.cheers .me{left:26.29%;top:1.59%;width:50.25%}
+.cheers .cl{left:0;top:0;width:31.45%;transform-origin:96% 78%;animation:chL 1.4s ease-in-out infinite}
+.cheers .cr{left:71.38%;top:5.89%;width:28.62%;transform-origin:8% 73%;animation:chR 1.4s ease-in-out infinite}
+@keyframes chL{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+@keyframes chR{0%,100%{rotate:9deg}50%{rotate:-9deg}}
+.cheers.box{left:auto;right:18px;aspect-ratio:736/665}
+.cheers:not(.box){width:min(316px,29.3%)}
+.cheers.box .me{left:27.31%;top:0;width:49.18%}
+.cheers.box .cl{left:0;top:22.26%;width:35.73%;transform-origin:83.7% 34.4%;animation-delay:-.7s}
+.cheers.box .cr{left:64.54%;top:19.85%;width:35.46%;transform-origin:23.4% 31.2%;animation-delay:-.7s}
+@media (max-width:900px){.cheers,.cheers.box{position:relative;left:auto;right:auto;bottom:auto;width:min(240px,62vw);margin:4px auto 0}.cheers:not(.box){width:min(281px,72vw)}}
+.ask{border:2px solid var(--ink);border-radius:99px;padding:8px 20px;background:var(--sky);font-family:var(--display);font-weight:800;font-size:clamp(18px,2.2vw,24px);box-shadow:3px 3px 0 var(--ink)}
 
 /* presenter control */
 .presenter{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:4px;background:var(--white);border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);padding:4px}
@@ -371,13 +402,14 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
 @media (max-width:900px){
   .bookev{grid-template-columns:1fr}
   .food{grid-template-columns:1fr}
-  .exp{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ph ph" "mood q" "l1 l2" "l3 l3"}
-  .hero{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:"a a" "b b" "c d" "e g" "f f"}
-  .about{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"bio bio" "w pic" "r1 r2" "r3 r4" "tools tools"}
+  .exp{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:"ph ph ph ph mood mood" "ph ph ph ph mood mood" "l1 l1 l2 l2 l3 l3"}
+  .hero{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:"a a" "b b" "c d" "e e" "f f"}
+  .about{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"bio bio" "w pic" "r1 r2" "r3 r4"}
   .co{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"h h" "s s" "n1 n2" "n3 n4" "vi vi" "mi mi" "v v"}
   .eco{grid-template-columns:repeat(2,minmax(0,1fr))}
   .prod{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vp{grid-template-columns:1fr}
   .pd{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"t t" "m m" "s s" "p g" "r r"}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lessons{grid-template-columns:1fr}
@@ -396,8 +428,9 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
   .dishes{grid-auto-rows:176px;min-height:calc(5 * 176px + 4 * 6px)}
   .dish{grid-template-rows:130px auto}
   .dish img{height:130px}
-  .exp{grid-template-columns:1fr;grid-template-areas:"ph" "mood" "l1" "l2" "l3" "q"}
+  .exp{grid-template-columns:1fr;grid-template-areas:"ph" "mood" "l1" "l2" "l3"}
   .exp .ph{min-height:560px}
+  .about .pic{min-height:420px}
   .polaroid{width:62%}
 }
 @media (prefers-reduced-motion:reduce){
@@ -405,13 +438,10 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
   html{scroll-behavior:auto}
 }
 </style>
-</head>
-<body>
 
-<div class="draft"><b>BẢN NHÁP</b> Tên, số liệu và 4 dự án đang là dữ liệu mẫu, sẽ thay bằng thông tin thật.</div>
 
 <nav class="nav" aria-label="Các phần">
-  <a class="logo" href="#hero">ĐK<span>.</span></a>
+  <a class="logo" href="#hero">AT<span>.</span></a>
   <div class="pills" id="pills"></div>
   <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 </nav>
@@ -422,51 +452,45 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
   <section class="sec stage" id="hero" data-name="Mở đầu">
     <div class="bento hero">
       <div class="t a" style="--i:0">
-        <div class="av" aria-hidden="true">ĐK</div>
+        <div class="av" aria-hidden="true">AT</div>
         <div>
-          <span class="lab">Xin chào, tôi là</span>
-          <h1>Đăng Khoa</h1>
-          <p class="role" style="margin-top:10px">IT Officer · Phúc Sinh Group</p>
+          <span class="lab">Xin chào, em là</span>
+          <h1>Diệp Anh Thư</h1>
+          <p class="role" style="margin-top:10px">Nhân viên Công nghệ thông tin · Phúc Sinh Group</p>
         </div>
       </div>
       <div class="t b" style="--i:1">
-        <span class="lab">Thử việc · 06/10 → 06/12/2026</span>
+        <span class="lab">Thử việc · 26/10 → 25/12/2026</span>
         <div class="big"><span data-cnt="60">60</span> ngày</div>
         <div class="days" id="days" aria-hidden="true"></div>
       </div>
       <div class="t c" style="--i:2"><span class="star" aria-hidden="true"></span><span class="lab">Dự án</span><div class="big" data-cnt="4">4</div></div>
-      <div class="t d" style="--i:3"><span class="lab">Task đã đóng</span><div class="big" style="font-size:clamp(40px,4.6vw,60px)"><span data-cnt="128">128</span>+</div></div>
+      <div class="t d" style="--i:3"><span class="lab">Đầu việc trên Jira</span><div class="big" style="font-size:clamp(40px,4.6vw,60px)"><span data-cnt="200">200</span>+</div></div>
       <div class="t e" style="--i:4"><span class="lab">Nơi làm việc</span><h3 style="font-size:26px">Phúc Sinh Group</h3></div>
       <div class="t f" style="--i:5">
-        <span class="lab" style="color:var(--lemon);opacity:1">Hôm nay tôi trình bày</span>
-        <ol><li>Về tôi</li><li>Phúc Sinh & hệ sinh thái</li><li>4 dự án</li><li>Con số</li><li>3 tháng tới</li><li>Trải nghiệm</li><li>Cảm ơn</li></ol>
+        <span class="lab" style="color:var(--lemon);opacity:1">Hôm nay em trình bày</span>
+        <ol><li>Về em</li><li>Phúc Sinh & hệ sinh thái</li><li>4 dự án</li><li>Mục tiêu</li><li>Trải nghiệm</li><li>Cảm ơn</li></ol>
       </div>
-      <div class="t g" style="--i:6">Kéo thả mấy sticker trên trang thử xem ↗</div>
     </div>
-    <div class="marq" aria-hidden="true"><div><span>HẠ TẦNG IT ✦ HỖ TRỢ NGƯỜI DÙNG ✦ TỰ ĐỘNG HOÁ ✦ DASHBOARD ✦ BẢO MẬT ✦ CÔNG CỤ NỘI BỘ ✦</span><span>HẠ TẦNG IT ✦ HỖ TRỢ NGƯỜI DÙNG ✦ TỰ ĐỘNG HOÁ ✦ DASHBOARD ✦ BẢO MẬT ✦ CÔNG CỤ NỘI BỘ ✦</span></div></div>
+    <div class="marq" aria-hidden="true"><div><span>PHÂN TÍCH NGHIỆP VỤ ✦ QUY TRÌNH ✦ ĐẶC TẢ YÊU CẦU ✦ KIỂM THỬ ✦ DỮ LIỆU VÀ BÁO CÁO ✦ ÁP DỤNG AI ✦</span><span>PHÂN TÍCH NGHIỆP VỤ ✦ QUY TRÌNH ✦ ĐẶC TẢ YÊU CẦU ✦ KIỂM THỬ ✦ DỮ LIỆU VÀ BÁO CÁO ✦ ÁP DỤNG AI ✦</span></div></div>
     <span class="stk" style="left:46%;top:10px;width:70px;height:70px;border-radius:50%;background:var(--pink);font-size:15px;rotate:-10deg">2026</span>
     <span class="stk" style="right:2%;top:46%;width:86px;height:40px;border-radius:99px;background:var(--lemon);font-size:15px;rotate:8deg;animation-delay:-1.5s">Pass?</span>
-    <span class="stk" style="left:30%;bottom:90px;width:54px;height:54px;border-radius:14px;background:var(--white);font-size:22px;rotate:12deg;animation-delay:-3s">IT</span>
+    <span class="stk" style="right:6%;bottom:100px;width:54px;height:54px;border-radius:14px;background:var(--white);font-size:22px;rotate:12deg;animation-delay:-3s">IT</span>
   </section>
 
   <!-- 02 ABOUT -->
-  <section class="sec" id="ve-toi" data-name="Về tôi">
-    <div class="sh"><div><span class="lab">02 · Về tôi</span><h2>Người đứng sau màn hình</h2></div><p>Vai trò, trách nhiệm và cách tôi làm việc trong 60 ngày qua.</p></div>
+  <section class="sec" id="ve-toi" data-name="Về em">
+    <div class="sh"><div><span class="lab">02 · Về em</span><h2>Người đứng sau màn hình</h2></div></div>
     <div class="bento about">
       <div class="t bio" style="--i:0"><span class="lab">Giới thiệu</span>
-        <p>Tôi là Đăng Khoa, phụ trách IT tại Phúc Sinh Group. Tôi thích biến những việc lặp đi lặp lại thành quy trình tự động, và giữ cho hệ thống của mọi người chạy ổn định mỗi ngày.</p>
+        <p>Em là Diệp Anh Thư, Nhân viên Công nghệ thông tin tại Phúc Sinh. Em đứng giữa người dùng và đội kỹ thuật: hiểu đúng nhu cầu, tư vấn và đề xuất giải pháp phù hợp, viết thành yêu cầu rõ ràng và kiểm tra giải pháp có giải quyết đúng vấn đề.</p><p style="margin-top:14px;font-family:var(--display);font-weight:800;font-size:22px">Đơn giản hoá trước, tự động hoá sau.</p>
       </div>
-      <div class="t w" style="--i:1"><span class="lab">3 từ về tôi</span><p>Tò mò.<br>Chỉn chu.<br>Mê tự động hoá.</p></div>
-      <div class="t pic" style="--i:2"><span>Ảnh chân dung</span></div>
-      <div class="t resp" style="grid-area:r1;--i:3"><div class="ic" style="background:var(--sky)">01</div><h3>Hạ tầng IT</h3><p>Quản trị máy chủ, mạng, thiết bị văn phòng.</p></div>
-      <div class="t resp" style="grid-area:r2;--i:4"><div class="ic" style="background:var(--pink)">02</div><h3>Hỗ trợ người dùng</h3><p>Tiếp nhận và xử lý yêu cầu IT của các phòng ban.</p></div>
-      <div class="t resp" style="grid-area:r3;--i:5"><div class="ic" style="background:var(--lemon)">03</div><h3>Công cụ nội bộ</h3><p>Xây dựng dashboard, luồng tự động, cổng thông tin.</p></div>
-      <div class="t resp" style="grid-area:r4;--i:6"><div class="ic" style="background:var(--peach)">04</div><h3>Bảo mật & sao lưu</h3><p>Phân quyền, sao lưu dữ liệu, kiểm tra định kỳ.</p></div>
-      <div class="t tools" style="--i:7"><span class="lab" style="margin:0">Công cụ hằng ngày</span>
-        <div class="chips">
-          <span class="chip" style="--cb:var(--sky);--rt:-2deg">Microsoft 365</span><span class="chip" style="--cb:var(--lemon);--rt:1deg">Power Automate</span><span class="chip" style="--cb:var(--pink);--rt:-1deg">Power BI</span><span class="chip" style="--cb:var(--peach);--rt:2deg">Python</span><span class="chip" style="--rt:-2deg">SAP</span><span class="chip" style="--cb:var(--sky);--rt:1deg">Windows Server</span>
-        </div>
-      </div>
+      <div class="t w" style="--i:1"><span class="lab">3 từ về em</span><p>Tò mò.<br>Kiên nhẫn.<br>Rõ ràng.</p></div>
+      <div class="t pic" style="--i:2"><img src="team/me.webp" width="1466" height="1350" decoding="async" alt="Diệp Anh Thư đứng cạnh tranh Tết 2027 tại văn phòng"></div>
+      <div class="t resp" style="grid-area:r1;--i:3"><div class="ic" style="background:var(--sky)">01</div><h3>Phân tích và tư vấn giải pháp</h3><p>Làm rõ yêu cầu, vẽ quy trình hiện tại, tư vấn và đề xuất giải pháp, quy trình mới phù hợp.</p></div>
+      <div class="t resp" style="grid-area:r2;--i:4"><div class="ic" style="background:var(--pink)">02</div><h3>Đặc tả yêu cầu</h3><p>Viết yêu cầu và tiêu chí nghiệm thu, giúp hai bên hiểu cùng một ý.</p></div>
+      <div class="t resp" style="grid-area:r3;--i:5"><div class="ic" style="background:var(--lemon)">03</div><h3>Dữ liệu và báo cáo</h3><p>Chọn chỉ số cần theo dõi và dựng báo cáo đo hiệu quả.</p></div>
+      <div class="t resp" style="grid-area:r4;--i:6"><div class="ic" style="background:var(--peach)">04</div><h3>Kiểm thử và nghiệm thu</h3><p>Kiểm tra theo tiêu chí và đồng hành cùng người dùng lúc đầu.</p></div>
     </div>
   </section>
 
@@ -483,7 +507,7 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
       <div class="t n" style="grid-area:n1;--i:2;background:var(--lemon)"><span class="lab">Thành lập</span><div class="big">2001</div><p>TP. Hồ Chí Minh</p></div>
       <div class="t n" style="grid-area:n2;--i:3;background:var(--pink)"><span class="lab">Hồ tiêu</span><div class="big">~<span data-cnt="8">8</span>%</div><p>thị phần toàn cầu, số 1 xuất khẩu tiêu VN từ 2007</p></div>
       <div class="t n" style="grid-area:n3;--i:4;background:var(--tang)"><span class="lab">Cà phê</span><div class="big">Top <span data-cnt="5">5</span></div><p>nhà xuất khẩu cà phê lớn nhất Việt Nam</p></div>
-      <div class="t n" style="grid-area:n4;--i:5;background:var(--sky)"><span class="lab">Khách hàng</span><div class="big"><span data-cnt="150">150</span></div><p>quốc gia trên 5 châu lục</p></div>
+      <div class="t n" style="grid-area:n4;--i:5;background:var(--sky)"><span class="lab">Xuất khẩu</span><div class="big"><span data-cnt="120">120</span>+</div><p>quốc gia và vùng lãnh thổ</p></div>
       <div class="t vi" style="--i:6"><span class="lab">Tầm nhìn</span><p class="quote">Phúc Sinh trở thành công ty hàng đầu kinh doanh chế biến trong ngành nông nghiệp.</p></div>
       <div class="t mi" style="--i:7"><span class="lab">Sứ mệnh</span><p class="quote" style="font-size:17px">Mang các sản phẩm nông nghiệp chất lượng cao, chế biến sâu, an toàn vệ sinh thực phẩm và phát triển bền vững đến người tiêu dùng Việt Nam và thế giới.</p></div>
       <div class="t v" style="--i:8"><span class="lab" style="color:var(--lemon);opacity:1;margin:0">10 giá trị cốt lõi</span>
@@ -496,7 +520,7 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
 
   <!-- 04 ECOSYSTEM -->
   <section class="sec" id="he-sinh-thai" data-name="Hệ sinh thái">
-    <div class="sh"><div><span class="lab">04 · Hệ sinh thái</span><h2>Công ty mẹ và các thành viên</h2></div><p>Chuỗi khép kín từ vùng nguyên liệu, nhà máy chế biến đến bán lẻ.</p></div>
+    <div class="sh"><div><span class="lab">04 · Hệ sinh thái</span><h2>Công ty mẹ và các thành viên</h2></div></div>
     <div class="eco">
       <article class="t co-card parent" style="--i:0"><span class="yr">2001</span><span class="lab">Công ty mẹ · TP.HCM</span><h3>Phúc Sinh Corporation</h3><p>Xuất khẩu hồ tiêu, cà phê, gia vị. Tiền thân là Phúc Sinh International.</p></article>
       <article class="t co-card" style="--i:1;--cc:var(--lemon)"><span class="yr">2005</span><span class="lab">Bến Cát</span><h3>Vietspices</h3><p>CTCP Gia vị Việt Nam: một trong những nhà máy gia vị lớn nhất Việt Nam.</p></article>
@@ -528,7 +552,7 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
       <div class="t" style="--i:9"><span class="lab">Sản phẩm</span>
         <div class="chips"><span class="chip" style="--cb:var(--lemon)">Tiêu đen</span><span class="chip">Tiêu trắng</span><span class="chip" style="--cb:#B8F2C9">Tiêu xanh</span><span class="chip" style="--cb:var(--pink)">Tiêu hồng</span><span class="chip" style="--cb:var(--peach)">Quế</span><span class="chip">Hồi</span><span class="chip" style="--cb:var(--lemon)">Nghệ</span><span class="chip" style="--cb:var(--pink)">Ớt</span><span class="chip" style="--cb:var(--tang)">Cà phê Robusta</span><span class="chip" style="--cb:var(--sky)">Cà phê Arabica</span></div>
       </div>
-      <div class="t" style="--i:10;background:var(--tang)"><span class="lab">Thương hiệu tiêu dùng</span><h3 style="font-size:28px">K Coffee · K Pepper · Blue Sơn La · KPhucsinh</h3><p style="margin-top:6px;font-weight:600">Triết lý “3K”: không hương liệu, không pha trộn, không hoá chất.</p></div>
+      <div class="t" style="--i:10;background:var(--tang)"><span class="lab">Thương hiệu tiêu dùng</span><h3 style="font-size:28px">K Coffee · K Pepper · Blue Sơn La · KPhucsinh</h3><p style="margin-top:6px;font-weight:600">Triết lý “3K”: Không màu hoá học, Không mùi gây hại, Không độn bắp, đậu nành.</p></div>
     </div>
     <div class="marq" aria-label="Chứng nhận"><div><span>BRCGS ✦ ISO 9001 ✦ HACCP ✦ RAINFOREST ALLIANCE ✦ 4C ✦ HALAL ✦ KOSHER ✦ FDA ✦ ISO/IEC 17025 ✦ ISO 50001 ✦</span><span>BRCGS ✦ ISO 9001 ✦ HACCP ✦ RAINFOREST ALLIANCE ✦ 4C ✦ HALAL ✦ KOSHER ✦ FDA ✦ ISO/IEC 17025 ✦ ISO 50001 ✦</span></div></div>
     <p class="src">Nguồn: phucsinh.com, esg.phucsinh.com, The Investor (04/2023), Diễn đàn Doanh nghiệp (02/2021).</p>
@@ -536,57 +560,39 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
 
   <!-- 04 PROJECTS OVERVIEW -->
   <section class="sec" id="du-an" data-name="Dự án">
-    <div class="sh"><div><span class="lab">05 · Dự án</span><h2>4 dự án trong 60 ngày</h2></div><p>Rê chuột để lật thẻ xem kết quả, bấm vào thẻ để xem chi tiết.</p></div>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <div id="details"></div>
-
-  <!-- STATS -->
-  <section class="sec" id="con-so" data-name="Con số">
-    <div class="sh"><div><span class="lab">10 · Tổng kết</span><h2>60 ngày bằng con số</h2></div><p>Những gì đo được sau hai tháng thử việc.</p></div>
-    <div class="bento stats">
-      <div class="t" style="--i:0"><span class="lab">Ngày làm việc</span><div class="big" data-cnt="60">60</div><p>ngày thử việc</p></div>
-      <div class="t" style="--i:1"><span class="lab">Dự án</span><div class="big" data-cnt="4">4</div><p>hoàn thành, đang chạy thật</p></div>
-      <div class="t" style="--i:2"><span class="lab">Yêu cầu hỗ trợ</span><div class="big"><span data-cnt="200">200</span>+</div><p>đã xử lý</p></div>
-      <div class="t" style="--i:3"><span class="lab">Giờ tiết kiệm</span><div class="big" data-cnt="96">96</div><p>giờ mỗi tháng cho các phòng ban</p></div>
-    </div>
-    <div class="bento lessons">
-      <div class="t" style="--i:4"><span class="q" aria-hidden="true">“</span><h3>Hỏi trước, làm sau</h3><p>Hiểu đúng nhu cầu của người dùng tiết kiệm nhiều thời gian hơn viết code nhanh.</p></div>
-      <div class="t" style="--i:5"><span class="q" aria-hidden="true">“</span><h3>Nhỏ mà chạy được</h3><p>Ra bản đầu tiên sớm, lấy phản hồi, rồi cải tiến từng vòng.</p></div>
-      <div class="t" style="--i:6"><span class="q" aria-hidden="true">“</span><h3>Ghi lại mọi thứ</h3><p>Tài liệu hoá để người sau có thể tiếp quản và vận hành.</p></div>
+    <div class="sh"><div><span class="lab">05 · Dự án</span><h2>4 dự án trong 60 ngày</h2></div></div>
+    <div class="vp">
+      <div class="t vbox" style="--i:0"><video id="pv" controls preload="metadata" playsinline poster="video/du-an.jpg" src="video/du-an-v2.mp4"></video></div>
+      <div class="vlist" id="vlist"></div>
     </div>
   </section>
 
   <!-- ROADMAP -->
-  <section class="sec" id="3-thang-toi" data-name="3 tháng tới">
-    <div class="sh"><div><span class="lab">11 · Kế hoạch</span><h2>3 tháng tới tôi sẽ làm gì</h2></div><p>Nếu được tiếp tục đồng hành, đây là những việc tôi muốn hoàn thành.</p></div>
+  <section class="sec" id="3-thang-toi" data-name="Mục tiêu">
+    <div class="sh"><div><span class="lab">06 · Mục tiêu</span><h2>Mục tiêu dài hạn</h2></div></div>
     <div class="bento road">
-      <div class="t" style="--i:0"><span class="lab">Tháng 1</span><h3>Chuẩn hoá hỗ trợ IT</h3><ul><li>Quy trình ticket thống nhất</li><li>Bộ hướng dẫn tự xử lý lỗi</li></ul><div class="stripe"><i style="--w:80%"></i></div></div>
-      <div class="t" style="--i:1;background:var(--sky)"><span class="lab">Tháng 2</span><h3>Mở rộng dashboard</h3><ul><li>Thêm 3 phòng ban</li><li>Đào tạo người dùng chính</li></ul><div class="stripe"><i style="--w:45%"></i></div></div>
-      <div class="t" style="--i:2;background:var(--peach)"><span class="lab">Tháng 3</span><h3>Tự động hoá mới</h3><ul><li>Khảo sát quy trình thủ công</li><li>Đề xuất dự án Q1/2027</li></ul><div class="stripe"><i style="--w:15%"></i></div></div>
-      <div class="t pledge" style="--i:3"><span class="lab" style="opacity:1">Cam kết</span><h3>Đóng góp đo được</h3><p>Mỗi tháng gửi báo cáo ngắn: việc đã làm, kết quả, việc tiếp theo.</p></div>
+      <div class="t" style="--i:0"><span class="lab">Hệ thống</span><h3>Tìm hiểu hệ thống eBOSS</h3><ul><li>Từng bước tìm hiểu luồng nghiệp vụ và dữ liệu trên eBOSS</li><li>Hỗ trợ người dùng và góp ý cải tiến khi có thể</li></ul></div>
+      <div class="t" style="--i:1;background:var(--sky)"><span class="lab">Nghiệp vụ</span><h3>Học thêm về kế toán</h3><ul><li>Tìm hiểu nguyên tắc kế toán và báo cáo tài chính</li><li>Hiểu thêm quy trình tài chính để phân tích nghiệp vụ tốt hơn</li></ul></div>
+      <div class="t" style="--i:2;background:var(--peach)"><span class="lab">Giải pháp</span><h3>Hiểu sâu ERP tổng thể</h3><ul><li>Đi sâu vào từng phân hệ: mua hàng, bán hàng, kho, sản xuất, tài chính kế toán, nhân sự</li><li>Đồng hành cùng đội dự án triển khai giải pháp quản trị tổng thể</li></ul></div>
+      <div class="t pledge" style="--i:3"><span class="lab" style="opacity:1">Đích đến</span><h3>Thực hiện tự động hoá quy trình làm việc bằng AI</h3><p>Rút ngắn những việc lặp lại, để các phòng ban có thêm thời gian cho việc quan trọng.</p></div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
   <section class="sec" id="trai-nghiem" data-name="Trải nghiệm">
-    <div class="sh"><div><span class="lab">12 · Trải nghiệm</span><h2>60 ngày ở Phúc Sinh</h2></div><p>Những điều tôi cảm nhận được ngoài công việc: con người, văn hoá, những bữa trưa cùng ly K Coffee mỗi ngày, và cả ngày đi bán sách ở Đường sách.</p></div>
+    <div class="sh"><div><span class="lab">07 · Trải nghiệm</span><h2>60 ngày ở Phúc Sinh</h2></div></div>
     <div class="bento exp">
       <div class="t ph" style="--i:0"><span class="lab">Khoảnh khắc cùng phòng IT</span>
         <figure class="polaroid" tabindex="0" style="left:3%;top:13%;--rot:-6deg;--k:0"><img class="img" src="team/it-01-s.webp" data-full="team/it-01.webp" width="640" height="427" loading="lazy" decoding="async" alt="Phòng IT chụp ảnh chung, cùng giơ ngón cái"><figcaption>Cả nhà IT “like” mạnh</figcaption></figure>
-        <figure class="polaroid" tabindex="0" style="left:27%;top:44%;--rot:4deg;--k:1"><img class="img" src="team/it-02-s.webp" data-full="team/it-02.webp" width="640" height="427" loading="lazy" decoding="async" alt="Phòng IT cùng hướng tay về chiếc bánh kem"><figcaption>Bánh kem cho đồng đội</figcaption></figure>
+        <figure class="polaroid" tabindex="0" style="left:27%;top:44%;--rot:4deg;--k:1"><img class="img" src="team/it-02-s.webp?v=2" data-full="team/it-02.webp?v=2" width="640" height="480" loading="lazy" decoding="async" alt="Phòng IT chụp ảnh chung quanh chiếc bánh kem"><figcaption>Bánh kem cho đồng đội</figcaption></figure>
         <figure class="polaroid" tabindex="0" style="left:49%;top:9%;--rot:-3deg;--k:2"><img class="img" src="team/it-03-s.webp" data-full="team/it-03.webp" width="640" height="480" loading="lazy" decoding="async" alt="Phòng IT liên hoan quanh bàn ăn"><figcaption>Liên hoan cùng phòng IT</figcaption></figure>
-        <figure class="polaroid" tabindex="0" style="left:70%;top:40%;--rot:6deg;--k:3"><img class="img" src="team/it-04-s.webp" data-full="team/it-04.webp" width="640" height="480" loading="lazy" decoding="async" alt="Tiệc sinh nhật tháng 11 với kính hoa và mũ sinh nhật"><figcaption>Sinh nhật tháng 11</figcaption></figure>
+        <figure class="polaroid" tabindex="0" style="left:70%;top:33%;--rot:6deg;--k:3"><img class="img" src="team/it-04-s.webp" data-full="team/it-04.webp" width="640" height="480" loading="lazy" decoding="async" alt="Tiệc sinh nhật tháng 11 với kính hoa và mũ sinh nhật"><figcaption>Sinh nhật tháng 11</figcaption></figure>
         <span class="hint">Kéo để sắp xếp · bấm để xem lớn</span>
       </div>
       <div class="t mood" style="--i:1"><span class="lab">Cảm xúc qua 8 tuần</span><svg viewBox="0 0 300 180" role="img" aria-label="Biểu đồ cảm xúc tăng dần từ bỡ ngỡ ở tuần 1 lên tự tin ở tuần 8"><line class="grid" x1="56" x2="288" y1="30" y2="30"/><line class="grid" x1="56" x2="288" y1="60" y2="60"/><line class="grid" x1="56" x2="288" y1="90" y2="90"/><line class="grid" x1="56" x2="288" y1="120" y2="120"/><line class="grid" x1="56" x2="288" y1="150" y2="150"/><text x="0" y="33">Tự tin</text><text x="0" y="93">Ổn định</text><text x="0" y="153">Bỡ ngỡ</text><path class="area" d="M60 120 L92 108.0 L124 90 L156 96.0 L188 75.0 L220 60 L252 51.0 L284 39.0 L284 150 L60 150 Z"/><path class="ln" pathLength="1" d="M60 120 L92 108.0 L124 90 L156 96.0 L188 75.0 L220 60 L252 51.0 L284 39.0"/><circle cx="60" cy="120" r="4.5"/><circle cx="92" cy="108.0" r="4.5"/><circle cx="124" cy="90" r="4.5"/><circle cx="156" cy="96.0" r="4.5"/><circle cx="188" cy="75.0" r="4.5"/><circle cx="220" cy="60" r="4.5"/><circle cx="252" cy="51.0" r="4.5"/><circle cx="284" cy="39.0" r="6" class="end"/><text x="60" y="170" text-anchor="middle">T1</text><text x="92" y="170" text-anchor="middle">T2</text><text x="124" y="170" text-anchor="middle">T3</text><text x="156" y="170" text-anchor="middle">T4</text><text x="188" y="170" text-anchor="middle">T5</text><text x="220" y="170" text-anchor="middle">T6</text><text x="252" y="170" text-anchor="middle">T7</text><text x="284" y="170" text-anchor="middle">T8</text></svg><p style="font-size:14px;font-weight:600">Từ bỡ ngỡ đến tự tin nhờ sự hỗ trợ của mọi người.</p></div>
       <div class="t like l1" style="--i:2"><span class="lab">Điều tôi thích #1</span><h3>Được làm</h3><p>Được tin tưởng giao việc thật và tự tay làm ngay từ những ngày đầu.</p></div>
       <div class="t like l2" style="--i:3"><span class="lab">Điều tôi thích #2</span><h3>Ăn uống ngon</h3><p>Bữa trưa ngon mỗi ngày, ly K Coffee lúc nào cũng sẵn trên bàn.</p></div>
       <div class="t like l3" style="--i:4"><span class="lab">Điều tôi thích #3</span><h3>Văn hoá &amp; đồng nghiệp</h3><p>Văn hoá cởi mở, đồng nghiệp vui vẻ và luôn sẵn lòng giúp đỡ.</p></div>
-      <div class="t hard" style="--i:5"><span class="lab" style="opacity:1;color:var(--lemon)">Điều khó khăn nhất</span>
-        <div class="scale" aria-hidden="true"><svg viewBox="0 0 120 70"><path class="dial" d="M14 62 A46 46 0 0 1 106 62"/><g class="ticks"><line x1="60" y1="18" x2="60" y2="26"/><line x1="27.5" y1="31.5" x2="33.2" y2="37.2"/><line x1="92.5" y1="31.5" x2="86.8" y2="37.2"/><line x1="16" y1="62" x2="24" y2="62"/><line x1="104" y1="62" x2="96" y2="62"/></g><path class="zone" d="M86.8 37.2 A36 36 0 0 1 96 62"/><g class="needle"><line x1="60" y1="62" x2="60" y2="24"/></g><circle class="hub" cx="60" cy="62" r="5"/></svg></div>
-        <p class="say">Đồ ăn quá ngon nên không thể giảm cân.</p></div>
     </div>
     <div class="bento food">
       <div class="t pick" style="--i:6">
@@ -607,14 +613,13 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
         <div class="book3d" id="book3d" tabindex="0" role="button" aria-label="Sách Việt Nam và Thế Giới, bấm để mở hoặc đóng" aria-pressed="false">
           <div class="book">
             <div class="bk-back"></div><div class="bk-spine"></div><div class="bk-edge"></div>
-            <div class="bk-page"><p class="pg-k">Phan Minh Thông</p><p class="pg-t">Chuyện kinh doanh &amp; cuộc sống</p><p class="pg-s">Một ngày được cùng cả nhà Phúc Sinh mang cuốn sách đến tay bạn đọc.</p></div>
-            <div class="bk-cover"><img src="book/cover.webp" width="462" height="704" decoding="async" alt="Bìa sách Việt Nam và Thế Giới"><span class="bk-inside">Phúc Sinh<br>×<br>Saigon Books</span></div>
+            <div class="bk-page story"><p class="pg-k">Câu chuyện đầu tiên</p><svg class="pg-rose" viewBox="0 0 80 120" aria-hidden="true"><g stroke="#141414" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M40 54 C38 74 42 94 40 116" fill="none" stroke="#2F8A4E" stroke-width="4"/><path d="M39 72 L31 68 L39 78 Z" fill="#2F8A4E" stroke-width="1.5"/><path d="M41 88 L49 84 L41 94 Z" fill="#2F8A4E" stroke-width="1.5"/><path d="M40 103 L32 100 L40 109 Z" fill="#2F8A4E" stroke-width="1.5"/><path d="M39 84 C28 77 20 81 15 90 C26 95 34 92 39 84 Z" fill="#4CAF6A"/><path d="M41 98 C52 90 62 94 67 100 C56 107 47 105 41 98 Z" fill="#4CAF6A"/><path d="M40 8 C56 8 62 20 60 32 C58 46 50 54 40 54 C30 54 22 46 20 32 C18 20 24 8 40 8 Z" fill="#E5484D"/><ellipse cx="40" cy="19" rx="15" ry="8" fill="#F06A6E"/><path d="M40 19 C36 19 36 15 40 15 C45 15 46 21 41 23 C34 25 29 19 33 13" fill="none"/><path d="M20 30 C29 28 38 37 40 54 C30 54 22 46 20 30 Z" fill="#C93A3F"/><path d="M60 30 C51 28 42 37 40 54 C50 54 58 46 60 30 Z" fill="#D63F45"/><path d="M30 53 L40 60 L50 53 L44 55 L40 51 L36 55 Z" fill="#2F8A4E"/></g></svg><p class="pg-t">Hoa hồng nhiều gai</p></div>
+            <div class="bk-cover"><img src="book/cover.webp?v=2" width="467" height="700" decoding="async" alt="Bìa sách Việt Nam và Thế Giới"><span class="bk-inside">Phúc Sinh<br>×<br>Saigon Books</span></div>
           </div>
           <span class="spark" style="left:-14%;top:12%">✦</span><span class="spark" style="right:-16%;top:30%;animation-delay:.7s">✦</span><span class="spark" style="left:-8%;bottom:14%;animation-delay:1.3s;font-size:14px">✦</span>
         </div>
       </div>
       <div class="t bk-info" style="--i:9">
-        <span class="lab">Trải nghiệm bán sách</span>
         <h3>Việt Nam &amp; Thế Giới</h3>
         <p class="bk-sub">Chuyện kinh doanh &amp; cuộc sống · tác giả Phan Minh Thông</p>
         <dl class="bk-facts">
@@ -624,7 +629,7 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
       </div>
     </div>
     <div class="film" aria-label="Ảnh ngày ra mắt sách">
-      <div class="film-track"><button type="button" class="film-item" data-i="0"><img src="book/b-01-s.webp" data-full="book/b-01.webp" width="465" height="620" decoding="async" alt="Bên standee sách khổng lồ ở Đường sách" loading="lazy"><span>Bên standee sách khổng lồ ở Đường sách</span></button><button type="button" class="film-item" data-i="1"><img src="book/b-02-s.webp" data-full="book/b-02.webp" width="620" height="465" decoding="async" alt="Sân khấu lễ ra mắt sách" loading="lazy"><span>Sân khấu lễ ra mắt sách</span></button><button type="button" class="film-item" data-i="2"><img src="book/b-03-s.webp" data-full="book/b-03.webp" width="620" height="527" decoding="async" alt="Cuốn sách về tới bàn làm việc" loading="lazy"><span>Cuốn sách về tới bàn làm việc</span></button><button type="button" class="film-item" data-i="3"><img src="book/b-04-s.webp" data-full="book/b-04.webp" width="620" height="349" decoding="async" alt="Cả công ty cùng cầm sách" loading="lazy"><span>Cả công ty cùng cầm sách</span></button><button type="button" class="film-item" data-i="4"><img src="book/b-05-s.webp" data-full="book/b-05.webp" width="465" height="620" decoding="async" alt="Đường sách, phía sau là Nhà thờ Đức Bà" loading="lazy"><span>Đường sách, phía sau là Nhà thờ Đức Bà</span></button><button type="button" class="film-item" data-i="5"><img src="book/b-06-s.webp" data-full="book/b-06.webp" width="465" height="620" decoding="async" alt="Hộp quà K Coffee cho bạn đọc" loading="lazy"><span>Hộp quà K Coffee cho bạn đọc</span></button><button type="button" class="film-item" data-i="6"><img src="book/b-07-s.webp" data-full="book/b-07.webp" width="465" height="620" decoding="async" alt="Tác giả ký tặng sách" loading="lazy"><span>Tác giả ký tặng sách</span></button><button type="button" class="film-item" data-i="0" aria-hidden="true" tabindex="-1"><img src="book/b-01-s.webp" data-full="book/b-01.webp" width="465" height="620" decoding="async" alt="Bên standee sách khổng lồ ở Đường sách" loading="lazy"><span>Bên standee sách khổng lồ ở Đường sách</span></button><button type="button" class="film-item" data-i="1" aria-hidden="true" tabindex="-1"><img src="book/b-02-s.webp" data-full="book/b-02.webp" width="620" height="465" decoding="async" alt="Sân khấu lễ ra mắt sách" loading="lazy"><span>Sân khấu lễ ra mắt sách</span></button><button type="button" class="film-item" data-i="2" aria-hidden="true" tabindex="-1"><img src="book/b-03-s.webp" data-full="book/b-03.webp" width="620" height="527" decoding="async" alt="Cuốn sách về tới bàn làm việc" loading="lazy"><span>Cuốn sách về tới bàn làm việc</span></button><button type="button" class="film-item" data-i="3" aria-hidden="true" tabindex="-1"><img src="book/b-04-s.webp" data-full="book/b-04.webp" width="620" height="349" decoding="async" alt="Cả công ty cùng cầm sách" loading="lazy"><span>Cả công ty cùng cầm sách</span></button><button type="button" class="film-item" data-i="4" aria-hidden="true" tabindex="-1"><img src="book/b-05-s.webp" data-full="book/b-05.webp" width="465" height="620" decoding="async" alt="Đường sách, phía sau là Nhà thờ Đức Bà" loading="lazy"><span>Đường sách, phía sau là Nhà thờ Đức Bà</span></button><button type="button" class="film-item" data-i="5" aria-hidden="true" tabindex="-1"><img src="book/b-06-s.webp" data-full="book/b-06.webp" width="465" height="620" decoding="async" alt="Hộp quà K Coffee cho bạn đọc" loading="lazy"><span>Hộp quà K Coffee cho bạn đọc</span></button><button type="button" class="film-item" data-i="6" aria-hidden="true" tabindex="-1"><img src="book/b-07-s.webp" data-full="book/b-07.webp" width="465" height="620" decoding="async" alt="Tác giả ký tặng sách" loading="lazy"><span>Tác giả ký tặng sách</span></button></div>
+      <div class="film-track"><button type="button" class="film-item" data-i="0"><img src="book/b-01-s.webp" data-full="book/b-01.webp" width="465" height="620" decoding="async" alt="Standee sách khổng lồ ở Đường sách" loading="lazy"><span>Standee sách khổng lồ ở Đường sách</span></button><button type="button" class="film-item" data-i="1"><img src="book/b-02-s.webp" data-full="book/b-02.webp" width="620" height="465" decoding="async" alt="Sân khấu lễ ra mắt sách" loading="lazy"><span>Sân khấu lễ ra mắt sách</span></button><button type="button" class="film-item" data-i="2"><img src="book/b-03-s.webp" data-full="book/b-03.webp" width="620" height="527" decoding="async" alt="Cuốn sách về tới bàn làm việc" loading="lazy"><span>Cuốn sách về tới bàn làm việc</span></button><button type="button" class="film-item" data-i="3"><img src="book/b-04-s.webp" data-full="book/b-04.webp" width="620" height="349" decoding="async" alt="Cả công ty cùng cầm sách" loading="lazy"><span>Cả công ty cùng cầm sách</span></button><button type="button" class="film-item" data-i="4"><img src="book/b-05-s.webp" data-full="book/b-05.webp" width="465" height="620" decoding="async" alt="Đường sách, phía sau là Nhà thờ Đức Bà" loading="lazy"><span>Đường sách, phía sau là Nhà thờ Đức Bà</span></button><button type="button" class="film-item" data-i="5"><img src="book/b-06-s.webp" data-full="book/b-06.webp" width="465" height="620" decoding="async" alt="Hộp K Coffee được bạn đọc mua" loading="lazy"><span>Hộp K Coffee được bạn đọc mua</span></button><button type="button" class="film-item" data-i="6"><img src="book/b-07-s.webp" data-full="book/b-07.webp" width="465" height="620" decoding="async" alt="Tác giả ký tặng sách" loading="lazy"><span>Tác giả ký tặng sách</span></button><button type="button" class="film-item" data-i="0" aria-hidden="true" tabindex="-1"><img src="book/b-01-s.webp" data-full="book/b-01.webp" width="465" height="620" decoding="async" alt="Standee sách khổng lồ ở Đường sách" loading="lazy"><span>Standee sách khổng lồ ở Đường sách</span></button><button type="button" class="film-item" data-i="1" aria-hidden="true" tabindex="-1"><img src="book/b-02-s.webp" data-full="book/b-02.webp" width="620" height="465" decoding="async" alt="Sân khấu lễ ra mắt sách" loading="lazy"><span>Sân khấu lễ ra mắt sách</span></button><button type="button" class="film-item" data-i="2" aria-hidden="true" tabindex="-1"><img src="book/b-03-s.webp" data-full="book/b-03.webp" width="620" height="527" decoding="async" alt="Cuốn sách về tới bàn làm việc" loading="lazy"><span>Cuốn sách về tới bàn làm việc</span></button><button type="button" class="film-item" data-i="3" aria-hidden="true" tabindex="-1"><img src="book/b-04-s.webp" data-full="book/b-04.webp" width="620" height="349" decoding="async" alt="Cả công ty cùng cầm sách" loading="lazy"><span>Cả công ty cùng cầm sách</span></button><button type="button" class="film-item" data-i="4" aria-hidden="true" tabindex="-1"><img src="book/b-05-s.webp" data-full="book/b-05.webp" width="465" height="620" decoding="async" alt="Đường sách, phía sau là Nhà thờ Đức Bà" loading="lazy"><span>Đường sách, phía sau là Nhà thờ Đức Bà</span></button><button type="button" class="film-item" data-i="5" aria-hidden="true" tabindex="-1"><img src="book/b-06-s.webp" data-full="book/b-06.webp" width="465" height="620" decoding="async" alt="Hộp K Coffee được bạn đọc mua" loading="lazy"><span>Hộp K Coffee được bạn đọc mua</span></button><button type="button" class="film-item" data-i="6" aria-hidden="true" tabindex="-1"><img src="book/b-07-s.webp" data-full="book/b-07.webp" width="465" height="620" decoding="async" alt="Tác giả ký tặng sách" loading="lazy"><span>Tác giả ký tặng sách</span></button></div>
     </div>
   </section>
 
@@ -633,18 +638,20 @@ footer{padding-block:28px 96px;text-align:center;font-size:13px;color:#555}
     <div class="thanks pop">
       <span class="float" style="left:7%;top:14%;width:54px;height:54px;border-radius:50%;background:var(--pink)"></span>
       <span class="float" style="right:9%;top:18%;width:46px;height:46px;border-radius:10px;background:var(--lemon);animation-delay:-2s;rotate:14deg"></span>
-      <span class="float" style="left:12%;bottom:16%;width:76px;height:34px;border-radius:99px;background:var(--blue);animation-delay:-3s"></span>
+      <span class="float" style="left:4%;top:40%;width:76px;height:34px;border-radius:99px;background:var(--blue);animation-delay:-3s"></span>
       <span class="float" style="right:12%;bottom:20%;width:40px;height:40px;border-radius:50%;background:var(--tang);animation-delay:-1s"></span>
       <span class="lab">Cảm ơn anh chị đã lắng nghe</span>
       <h2 class="jump" aria-label="Cảm ơn!"><span style="--k:0">C</span><span style="--k:1">Ả</span><span style="--k:2">M</span>&nbsp;<span style="--k:3">Ơ</span><span style="--k:4">N</span><span style="--k:5">!</span></h2>
-      <p style="max-width:44ch;font-size:18px">Cảm ơn anh chị quản lý và các anh chị đồng nghiệp đã hướng dẫn tôi trong 60 ngày qua. Tôi sẵn sàng cho chặng tiếp theo cùng Phúc Sinh.</p>
+      <p style="max-width:44ch;font-size:18px">Cảm ơn anh chị quản lý và các anh chị đồng nghiệp đã hướng dẫn em trong 60 ngày qua. Em sẵn sàng cho chặng tiếp theo cùng Phúc Sinh.</p>
       <button class="cta" type="button" id="pass">Pass thử việc ✓</button>
-      <p style="font-size:14px;font-weight:600">Mời anh chị đặt câu hỏi.</p>
+      <p class="ask">Mời anh chị đặt câu hỏi 🙋</p>
+      <div class="cheers" aria-hidden="true"><img class="me" src="team/chr-body.webp" width="409" height="693" decoding="async" loading="lazy" alt=""><img class="cl" src="team/chr-l.webp" width="256" height="315" alt=""><img class="cr" src="team/chr-r.webp" width="233" height="332" alt=""></div>
+      <div class="cheers box" aria-hidden="true"><img class="me" src="team/box-body.webp?v=4" width="362" height="665" decoding="async" loading="lazy" alt=""><img class="cl" src="team/box-l.webp?v=3" width="263" height="334" alt=""><img class="cr" src="team/box-r.webp?v=2" width="261" height="356" alt=""></div>
     </div>
   </section>
 </main>
 
-<footer>Đăng Khoa · Phòng IT · Phúc Sinh Group · 12/2026</footer>
+<footer>Diệp Anh Thư · Phòng Công nghệ thông tin · Phúc Sinh Group · 12/2026</footer>
 
 <div class="presenter" role="group" aria-label="Điều khiển trình chiếu">
   <button type="button" id="prev" aria-label="Phần trước">←</button>
@@ -683,8 +690,30 @@ const PROJECTS = [
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Render project cards + detail sections
-  document.getElementById('cards').innerHTML = PROJECTS.map((p, i) => `
+  // Project videos: one player, a list to switch, plays the next one when a video ends
+  // one continuous video; each item jumps to its chapter (start second)
+  const VIDEOS = [
+    [0, '▶', 'Giới thiệu', '4 dự án trong 60 ngày', 'var(--white)', 0, '0:00'],
+    [41.4, '01', 'Chấm công và tính lương', '6 nhà máy chạy chính thức', 'var(--blue)', 1, '0:41'],
+    [259.4, '02', 'Belkern Sale System', 'Đang thi công', 'var(--lemon)', 0, '4:19'],
+    [427.6, '03', 'Website K COFFEE', 'Cầu nối phát triển và sử dụng', 'var(--pink)', 0, '7:08'],
+    [635.3, '04', 'Giải pháp quản trị tổng thể', 'Chọn được 2 nhà cung cấp', 'var(--tang)', 0, '10:35'],
+    [733.9, '+', 'Áp dụng AI vào công việc', 'Thao tác thật trên Claude', 'var(--sky)', 0, '12:14'],
+  ];
+  const pv = document.getElementById('pv'), vlist = document.getElementById('vlist');
+  vlist.innerHTML = VIDEOS.map(([f, n, t, s, c, light, d], k) => `<button type="button" class="vitem pop${k ? '' : ' on'}" data-k="${k}" style="--pc:${c};--i:${k + 1};${light ? 'color:#fff' : ''}"><b>${n}</b><span><strong>${esc(t)}</strong><small>${esc(s)}</small></span><em>${d}</em></button>`).join('');
+  const vbtns = [...vlist.children];
+  const markOn = k => vbtns.forEach((b, j) => b.classList.toggle('on', j === k));
+  vbtns.forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k; markOn(k);
+    pv.currentTime = VIDEOS[k][0]; pv.play().catch(() => {});
+  }));
+  pv.addEventListener('timeupdate', () => {
+    let k = 0; VIDEOS.forEach((v, j) => { if (pv.currentTime >= v[0] - .3) k = j; });
+    markOn(k);
+  });
+
+  if (false) document.getElementById('cards').innerHTML = PROJECTS.map((p, i) => `
     <a class="flip pop" href="#${p.id}" style="--pc:${p.color};--i:${i}">
       <div class="in">
         <div class="fc" style="${p.light ? 'color:#fff' : ''}"><span class="num">0${i + 1}</span><div><span class="lab">${esc(p.period)}</span><h3>${esc(p.name)}</h3></div></div>
@@ -693,7 +722,7 @@ const PROJECTS = [
     </a>`).join('');
 
   const barCols = ['var(--blue)', 'var(--lemon)', 'var(--pink)', 'var(--tang)', 'var(--sky)', 'var(--peach)'];
-  document.getElementById('details').innerHTML = PROJECTS.map((p, i) => `
+  if (false) document.getElementById('details').innerHTML = PROJECTS.map((p, i) => `
     <section class="sec" id="${p.id}" data-name="Dự án ${i + 1}">
       <div class="sh"><div><span class="lab">0${i + 6} · Dự án ${i + 1} / 4</span><h2>${esc(p.name)}</h2></div><p>${esc(p.period)} · ${esc(p.role)}</p></div>
       <div class="bento pd" style="--pc:${p.color}">
@@ -734,7 +763,7 @@ const PROJECTS = [
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea')) return;
     if (lbOpen()) return;
-    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.target.closest('button,a'))) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.target.closest('button,a,video'))) { e.preventDefault(); go(cur + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
     else if (e.key === 'f' || e.key === 'F') fs();
   });
@@ -747,12 +776,14 @@ const PROJECTS = [
   });
 
   // Entrance animations (once per section) + current-section tracking
-  const seen = new WeakSet();
+  // replay every time: start when 30% of the section is visible (or, for sections taller than the screen, when it fills 30% of the screen); reset once it has fully left the screen
   const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
     const s = e.target;
-    if (!seen.has(s) && !reduce) { seen.add(s); s.classList.add('in'); countIn(s); }
-  }), { threshold: .2 });
+    if (reduce) return;
+    const fillsHalf = e.rootBounds && e.intersectionRect.height >= e.rootBounds.height * .3;
+    if ((e.intersectionRatio >= .3 || fillsHalf) && !s.classList.contains('in')) { s.classList.add('in'); countIn(s); }
+    else if (!e.isIntersecting) s.classList.remove('in');
+  }), { threshold: Array.from({ length: 21 }, (_, k) => k / 20) });
   secs.forEach(s => io.observe(s));
   const onScroll = () => {
     const y = innerHeight * .35; let idx = 0;
@@ -887,15 +918,15 @@ const PROJECTS = [
     const N = set.items.length;
     if (reduce) { curP = Math.floor(Math.random() * N); show(curP, true); return; }
     spinBtn.disabled = true; pickName.textContent = 'Đang chọn…'; plate.classList.add('spinning');
-    const steps = 16 + Math.floor(Math.random() * 10); let n = 0;
+    const steps = 10 + Math.floor(Math.random() * 4); let n = 0;
     const step = () => {
       curP = (curP + 1 + Math.floor(Math.random() * 3)) % N; n++;
-      if (n < steps) { show(curP, false); setTimeout(step, 50 + n * n * 1.2); }
+      if (n < steps) { show(curP, false); setTimeout(step, 40 + n * n * 1.5); }
       else { show(curP, true); spinBtn.disabled = false; spinBtn.textContent = 'Quay lại'; }
     };
     step();
   });
 })();
 </script>
-</body>
-</html>
+
+</body></html>
